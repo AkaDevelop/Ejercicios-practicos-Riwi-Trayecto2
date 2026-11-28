@@ -60,15 +60,24 @@ function parMasCercano(precios, presupuesto) {
 
 }
 
-//Pruebas
-function ordenarClientes(clientes) {
-
-    return [...clientes].sort();
+function comboRegalo(catalogo, valor){
 
 }
 
-function compararResultados(original, optimizado) {
+function productoEstrellaPorCiudad(ventas){
 
+}
+
+function primerClienteUnico(ventas){
+    
+}
+
+//Pruebas
+function ordenarClientes(clientes) {
+    return [...clientes].sort();
+}
+
+function compararResultados(original, optimizado) {
     const resultadoOriginal = ordenarClientes(original);
     const resultadoOptimizado = ordenarClientes(optimizado);
     //Se formatearon a JSON para evitar diferencias en el Type
@@ -77,12 +86,12 @@ function compararResultados(original, optimizado) {
         JSON.stringify(resultadoOptimizado);
 
 }
-
+/*
 const resultadoOriginal = clientesRecurrentes(ventas);
 const resultadoSet = clientesRecurrentesSet(ventas);
 const resultadoMap = comprasPorCliente(ventas);
 const bigData = generarVentas(100);
-
+*/
 /*
 console.log(
     "Original vs Set:",
@@ -159,5 +168,5 @@ function medirRendimiento() {
     }
 
 }
-
+console.log("Total de clientes únicos:", comprasPorCliente(ventas).size);
 medirRendimiento();
