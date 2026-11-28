@@ -10,7 +10,7 @@ const {
 } = require("./generador.js");
 
 const ventas = require("../../Reto_1/src/datos.js")
-const bigData = generarVentas(100);
+const bigData = generarVentas(5000);
 const cantidades = [1000, 2000, 4000, 8000, 16000];
 const ventas_2 = [
     { id: 1, cliente: "C001" },

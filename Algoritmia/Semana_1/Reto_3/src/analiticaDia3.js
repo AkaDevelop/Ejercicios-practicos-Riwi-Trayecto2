@@ -1,4 +1,6 @@
 const ventas = require("../../Reto_1/src/datos.js")
+const { generarVentas } = require("../../Reto_2/src/generador.js")
+const {clientesRecurrentes} = require("../../Reto_2/src/generador.js")
 
 function clientesRecurrentesSet(ventas) {
     //Vamos creando dos sets mientras comparamos.
@@ -7,8 +9,6 @@ function clientesRecurrentesSet(ventas) {
     //Pero si el cliente ya está en clientesVistos entonces, es recurrente.
     //Ahí entra recurrentes.add.. al finalizar el proceso lógico tendremos
     //La lista de recurrentes, clientes que hicieron más de una compra.
-
-
     const clientesVistos = new Set();
     const recurrentes = new Set();
     let cliente;
@@ -27,8 +27,26 @@ function clientesRecurrentesSet(ventas) {
 }
 
 function comprasPorCliente(ventas) {
+    //Esta funcion tiene la misma lógica que la anterior.
+    //Si el registro existe en map le sumamos uno a la cantidad.
+    //Si no entonces agregamos el nombre del cliente y la cantidad.
+    const compras = new Map();
+    let cliente;
+    for (const venta of ventas) {
+        cliente = venta.cliente;
+        if (compras.has(cliente)) {
+            compras.set(
+                cliente,
+                compras.get(cliente) + venta.cantidad
+            );
+        } else {
+            compras.set(cliente, venta.cantidad);
+        }
+    }
 
+    return compras;
 }
+
 
 function mejorSemanaBruta(dias, k) {
 
@@ -43,5 +61,42 @@ function parMasCercano(precios, presupuesto) {
 }
 
 //Pruebas
+function ordenarClientes(clientes) {
 
-console.table(clientesRecurrentesSet(ventas))
+    return [...clientes].sort();
+
+}
+
+function compararResultados(original, optimizado) {
+
+    const resultadoOriginal = ordenarClientes(original);
+    const resultadoOptimizado = ordenarClientes(optimizado);
+    //Se formatearon a JSON para evitar diferencias en el Type
+    //Y poder hacer una comparación extricta.
+    return JSON.stringify(resultadoOriginal) ===
+        JSON.stringify(resultadoOptimizado);
+
+}
+
+const resultadoOriginal = clientesRecurrentes(ventas);
+const resultadoSet = clientesRecurrentesSet(ventas);
+const resultadoMap = comprasPorCliente(ventas);
+const bigData = generarVentas(100);
+console.log(
+    "Original vs Set:",
+    compararResultados(resultadoOriginal, resultadoSet)
+);
+console.log(
+    "Original vs Map:",
+    compararResultados(resultadoOriginal, resultadoMap) //Da false porque recurrentes son registros repetidos, y donde usamos MAP son las cantidad de compras hechas.. Entonces puede que un cliente hizo 3 compras un mismo día y nunca volvio a comprar... Ahí ya no es recurrente.
+);
+console.log(
+    "Set vs Map:",
+    compararResultados(resultadoSet, resultadoMap)
+);
+console.table(clientesRecurrentesSet(ventas));
+console.table(comprasPorCliente(ventas));
+//console.table(clientesRecurrentesMap(ventas));
+console.table(clientesRecurrentesSet(bigData));
+console.table(comprasPorCliente(bigData));
+//console.table(clientesRecurrentesMap(bigData));
