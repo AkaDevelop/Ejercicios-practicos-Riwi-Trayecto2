@@ -343,3 +343,102 @@ Una función puede tener complejidad temporal O(n) y, al mismo tiempo, utilizar 
 Con esto comprendí que utilizar varios métodos de arrays no significa automáticamente tener una complejidad temporal mayor. Si cada método realiza un recorrido lineal, el resultado continúa siendo O(n), aunque la cantidad de recorridos influya en el tiempo real.
 
 Finalmente, reducir las estructuras temporales y evitar copias innecesarias puede ayudar a construir soluciones que aprovechen mejor la memoria disponible y el rendimiento general de un sistema.
+
+# Día 3 — Optimización del reporte de clientes recurrentes
+
+## 1. Entender el problema
+
+El marketplace necesita generar reportes de clientes recurrentes con un volumen de hasta 100.000 ventas y un tiempo de respuesta inferior a un segundo.
+
+La función original realizaba recorridos anidados y búsquedas repetidas para determinar cuántas veces aparecía cada cliente.
+
+El objetivo fue eliminar ese trabajo repetido mediante estructuras de datos con búsqueda en tiempo promedio constante.
+
+**Entrada:** Array de objetos de ventas.
+
+**Salida:** Array de identificadores de clientes que han realizado más de una compra.
+
+**Restricción:** No modificar el array original.
+
+## 2. Ejemplos y casos borde
+
+Se comprobaron los siguientes escenarios:
+
+- Array vacío: devuelve un array vacío.
+- Una sola venta: no existen clientes recurrentes.
+- Todos los clientes diferentes: no existen recurrentes.
+- Un cliente con varias compras: aparece una sola vez en el resultado.
+- Varios clientes recurrentes: todos deben aparecer una sola vez.
+
+Con los datos originales del Día 1, el resultado esperado fue C01, C02 y C03.
+
+## 3. Fuerza bruta
+
+La implementación original utiliza ciclos anidados y búsquedas con `includes`, repitiendo operaciones para identificar los clientes recurrentes.
+
+En el análisis anterior se identificó un peor caso de O(n³), debido a los recorridos y búsquedas adicionales.
+
+Esta solución no resulta adecuada para un volumen de 100.000 ventas.
+
+## 4. Idea de optimización
+
+Se identificó que no era necesario volver a recorrer las ventas para comprobar si un cliente ya había aparecido.
+
+Se plantearon dos alternativas:
+
+**Set:** utilizar un conjunto para almacenar los clientes vistos y otro para almacenar los recurrentes.
+
+**Map:** almacenar cada cliente como clave y su cantidad de compras como valor. Posteriormente, identificar los clientes cuyo contador sea superior a uno.
+
+Ambas alternativas permiten resolver el problema en tiempo O(n) esperado.
+
+## 5. Implementación
+
+Se implementaron las funciones:
+
+- `clientesRecurrentesSet(ventas)`.
+- `comprasPorCliente(ventas)`.
+
+Se utilizaron los métodos `add`, `has`, `size`, `set` y `get` de las estructuras Set y Map, según las necesidades de cada implementación.
+
+## 6. Pruebas
+
+Se compararon los resultados de las tres versiones ordenando los identificadores antes de realizar la comparación.
+
+Se utilizaron:
+
+- Los datos originales del Día 1.
+- 5.000 ventas generadas.
+- Pruebas de rendimiento con 1.000, 10.000 y 100.000 ventas.
+
+La implementación original se limitó a los volúmenes razonables para evitar tiempos de ejecución excesivos.
+
+## 7. Mediciones de rendimiento
+
+| Ventas | Original | Set | Map |
+|---:|---:|---:|---:|
+| 1.000 | [10.634ms] | [0.298ms] | [0.298ms] |
+| 10.000 | No ejecutado | [1.903ms] | [2.759ms] |
+| 100.000 | No ejecutado | [21.791ms] | [14.187ms] |
+
+Los tiempos se obtuvieron utilizando `console.time()` y `console.timeEnd()`.
+
+## 8. Intercambio entre tiempo y memoria
+
+La optimización requiere memoria adicional para almacenar los clientes encontrados y sus respectivos registros.
+
+A cambio, se eliminan las búsquedas repetidas sobre el array original.
+
+La versión Set mantiene dos conjuntos de clientes, mientras que Map mantiene un contador por cada cliente único.
+
+El incremento de memoria es proporcional a la cantidad de clientes únicos, O(u), mientras que el tiempo de procesamiento esperado es O(n).
+
+## 9. Conclusión
+
+La optimización demuestra la importancia de elegir estructuras de datos adecuadas para el problema.
+
+Set permite identificar clientes recurrentes de manera eficiente cuando solamente necesitamos conocer su existencia.
+
+Map proporciona información adicional sobre la frecuencia de compra, por lo que resulta especialmente útil para futuros reportes del marketplace.
+
+Se reemplaza el trabajo repetido de la versión original por recorridos lineales y consultas de tiempo promedio constante.

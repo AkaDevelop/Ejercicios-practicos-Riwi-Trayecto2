@@ -1,6 +1,6 @@
 const ventas = require("../../Reto_1/src/datos.js")
 const { generarVentas } = require("../../Reto_2/src/generador.js")
-const {clientesRecurrentes} = require("../../Reto_2/src/generador.js")
+const { clientesRecurrentes } = require("../../Reto_2/src/generador.js")
 
 function clientesRecurrentesSet(ventas) {
     //Vamos creando dos sets mientras comparamos.
@@ -82,6 +82,8 @@ const resultadoOriginal = clientesRecurrentes(ventas);
 const resultadoSet = clientesRecurrentesSet(ventas);
 const resultadoMap = comprasPorCliente(ventas);
 const bigData = generarVentas(100);
+
+/*
 console.log(
     "Original vs Set:",
     compararResultados(resultadoOriginal, resultadoSet)
@@ -99,4 +101,63 @@ console.table(comprasPorCliente(ventas));
 //console.table(clientesRecurrentesMap(ventas));
 console.table(clientesRecurrentesSet(bigData));
 console.table(comprasPorCliente(bigData));
-//console.table(clientesRecurrentesMap(bigData));
+//console.table(clientesRecurrentesMap(bigData));*/
+
+function medirRendimiento() {
+    //Se hizo esta función con GPT para realizar las pruebas.
+    const cantidades = [1000, 10000, 100000];
+
+    for (const cantidad of cantidades) {
+
+        console.log(`\n========== ${cantidad} VENTAS ==========`);
+
+        const ventasGeneradas = generarVentas(cantidad);
+
+        // Versión original: limitar a 1.000 inicialmente.
+        if (cantidad === 1000) {
+
+            console.time("Original");
+
+            const resultadoOriginal =
+                clientesRecurrentes(ventasGeneradas);
+
+            console.timeEnd("Original");
+
+            console.log(
+                "Clientes encontrados:",
+                resultadoOriginal.length
+            );
+
+        }
+
+        // Versión Set
+        console.time("Set");
+
+        const resultadoSet =
+            clientesRecurrentesSet(ventasGeneradas);
+
+        console.timeEnd("Set");
+
+        // Versión Map
+        console.time("Map");
+
+        const resultadoMap =
+            comprasPorCliente(ventasGeneradas);
+
+        console.timeEnd("Map");
+
+        console.log(
+            "Resultados equivalentes:",
+            compararResultados(resultadoSet, resultadoMap)
+        );
+
+        console.log(
+            "Clientes encontrados:",
+            resultadoSet.length
+        );
+
+    }
+
+}
+
+medirRendimiento();
