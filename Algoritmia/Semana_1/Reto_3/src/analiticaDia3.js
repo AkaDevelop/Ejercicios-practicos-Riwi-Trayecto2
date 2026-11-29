@@ -1,6 +1,7 @@
 const ventas = require("../../Reto_1/src/datos.js")
 const { generarVentas } = require("../../Reto_2/src/generador.js")
 const { clientesRecurrentes } = require("../../Reto_2/src/generador.js")
+const  catalogo = require("../src/catalogo.js")
 
 function clientesRecurrentesSet(ventas) {
     //Vamos creando dos sets mientras comparamos.
@@ -60,16 +61,132 @@ function parMasCercano(precios, presupuesto) {
 
 }
 
-function comboRegalo(catalogo, valor){
+function comboRegalo(catalogo, valor) {
+    //Usamos un ciclo anidado ya que necesitamos comparar
+    //Primer producto con el que le sigue y así sucesivamente.
+    //Con j podemos ir una posición adelante de la que lleva i.
+    //Por eso j = 1 + i. Luego ya podemos entrar a las psiciones
+    //Una vez tenemos cada producto a comparar, condicionamos
+    //Que la suma total de esos dos productos, sean igual
+    //Al valor que se le asignó al parametro de la función.
+    //Si es así, retornamos entonces los 2 productos.
+    for (let i = 0; i < catalogo.length; i++) {
+
+        for (let j = i + 1; j < catalogo.length; j++) {
+
+            const producto1 = catalogo[i];
+            const producto2 = catalogo[j];
+
+            if (producto1.precio + producto2.precio === valor) {
+
+                return [producto1, producto2];
+
+            }
+
+        }
+
+    }
+
+    return null;
 
 }
 
-function productoEstrellaPorCiudad(ventas){
+function productoEstrellaPorCiudad(ventas) {
+
+    const ciudades = new Map();
+
+    for (const venta of ventas) {
+
+        const ciudad = venta.ciudad.trim().toLowerCase();
+        const producto = venta.producto;
+
+        if (!ciudades.has(ciudad)) {
+            ciudades.set(ciudad, new Map());
+        }
+
+        const productos = ciudades.get(ciudad);
+
+        if (productos.has(producto)) {
+
+            productos.set(
+                producto,
+                productos.get(producto) + 1
+            );
+
+        } else {
+
+            productos.set(producto, 1);
+
+        }
+
+    }
+
+    const resultado = [];
+
+    for (const [ciudad, productos] of ciudades) {
+
+        let productoEstrella = null;
+        let frecuenciaMaxima = 0;
+
+        for (const [producto, frecuencia] of productos) {
+
+            if (frecuencia > frecuenciaMaxima) {
+
+                productoEstrella = producto;
+                frecuenciaMaxima = frecuencia;
+
+            }
+
+        }
+
+        resultado.push({
+            ciudad,
+            producto: productoEstrella,
+            frecuencia: frecuenciaMaxima
+        });
+
+    }
+
+    return resultado;
 
 }
 
-function primerClienteUnico(ventas){
-    
+function primerClienteUnico(ventas) {
+    const frecuencias = new Map();
+
+    for (const venta of ventas) {
+
+        const cliente = venta.cliente;
+
+        if (frecuencias.has(cliente)) {
+
+            frecuencias.set(
+                cliente,
+                frecuencias.get(cliente) + 1
+            );
+
+        } else {
+
+            frecuencias.set(cliente, 1);
+
+        }
+
+    }
+
+    for (const venta of ventas) {
+
+        const cliente = venta.cliente;
+
+        if (frecuencias.get(cliente) === 1) {
+
+            return cliente;
+
+        }
+
+    }
+
+    return null;
+
 }
 
 //Pruebas
@@ -168,5 +285,8 @@ function medirRendimiento() {
     }
 
 }
-console.log("Total de clientes únicos:", comprasPorCliente(ventas).size);
+console.table(comboRegalo(catalogo, 68000));
+console.table({"Total de clientes únicos:": comprasPorCliente(ventas).size});
+console.table(productoEstrellaPorCiudad(ventas));
+console.table({"Primer cliente único": primerClienteUnico(ventas)});
 medirRendimiento();

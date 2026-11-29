@@ -8,3 +8,5 @@ const catalogo = [
     { nombre: "Prensa francesa", precio: 95000 },
     { nombre: "Molino manual", precio: 120000 },
 ];
+
+module.exports = catalogo
