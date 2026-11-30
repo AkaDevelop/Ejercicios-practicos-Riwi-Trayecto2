@@ -442,3 +442,127 @@ Set permite identificar clientes recurrentes de manera eficiente cuando solament
 Map proporciona información adicional sobre la frecuencia de compra, por lo que resulta especialmente útil para futuros reportes del marketplace.
 
 Se reemplaza el trabajo repetido de la versión original por recorridos lineales y consultas de tiempo promedio constante.
+
+# Día 3 — Ventana deslizante y dos punteros
+
+## 1. Problema: mejor semana de ventas
+
+La gerente necesita identificar el bloque de siete días consecutivos con mayor volumen de ventas durante septiembre.
+
+Se implementaron dos soluciones:
+
+- `mejorSemanaBruta(dias, k)`.
+- `mejorSemana(dias, k)`.
+
+## 2. Fuerza bruta
+
+La primera implementación utiliza dos ciclos anidados.
+
+El ciclo exterior selecciona el inicio de cada ventana y el interior vuelve a sumar todos los elementos del bloque.
+
+Su complejidad temporal es O(nk), porque existen aproximadamente n ventanas y cada una requiere sumar k elementos.
+
+Su complejidad espacial es O(1).
+
+## 3. Optimización: Sliding Window
+
+Se identificó que las ventanas consecutivas comparten k-1 elementos.
+
+Por tanto, no es necesario volver a sumar todos los elementos de cada ventana.
+
+Se calcula la primera ventana y, posteriormente, se actualiza su total restando el elemento que sale y sumando el que entra.
+
+La fórmula utilizada es:
+
+totalActual = totalAnterior - elementoSaliente + elementoEntrante.
+
+La implementación utiliza un único recorrido adicional después de calcular la primera ventana.
+
+Complejidad temporal: O(n).
+
+Complejidad espacial: O(1).
+
+## 4. Traza de las primeras tres ventanas
+
+Con k = 7:
+
+| Ventana | Operación | Total |
+|---|---|---:|
+| Días 1-7 | Suma inicial | 3.230 |
+| Días 2-8 | 3.230 - 320 + 300 | 3.210 |
+| Días 3-9 | 3.210 - 410 + 290 | 3.090 |
+
+La actualización incremental evita recalcular las sumas completas.
+
+## 5. Resultado de septiembre
+
+La mejor semana identificada corresponde a los días 24 al 30 de septiembre.
+
+Total: 3.670 miles de pesos, equivalentes a 3.670.000 COP.
+
+Se compararon las implementaciones por fuerza bruta y Sliding Window para verificar que producen el mismo resultado.
+
+También se preparó una prueba con 100.000 días generados aleatoriamente.
+
+## 6. Mediciones de rendimiento
+
+| Cantidad de días | Fuerza bruta | Sliding Window |
+|---:|---:|---:|
+| 100.000 | [Completar con medición real] | [Completar con medición real] |
+
+Las mediciones se realizaron mediante console.time() y console.timeEnd().
+
+## 7. Problema: par más cercano al presupuesto
+
+Se implementó `parMasCercano(precios, presupuesto)` para encontrar dos productos cuya suma sea la mayor posible sin superar el presupuesto.
+
+## 8. Fuerza de la técnica de dos punteros
+
+Primero se ordenó una copia del catálogo de menor a mayor utilizando un comparador numérico.
+
+Posteriormente se inicializaron dos punteros:
+
+- Izquierda: primer elemento.
+- Derecha: último elemento.
+
+En cada iteración se calcula la suma de los dos precios.
+
+Si supera el presupuesto, se mueve el puntero derecho hacia la izquierda.
+
+Si no lo supera, se guarda la combinación cuando mejora el resultado y se mueve el puntero izquierdo hacia la derecha.
+
+El proceso termina cuando los punteros se encuentran.
+
+## 9. Resultados de las pruebas
+
+| Presupuesto | Resultado | Total |
+|---:|---|---:|
+| 100.000 | Filtros de papel x100 + Origen Huila 1 kg | 97.000 |
+| 140.000 | Origen Sierra 500 g + Prensa francesa | 140.000 |
+| 40.000 | Sin combinación | null |
+
+La función nunca devuelve una combinación que supere el presupuesto.
+
+En caso de empate entre combinaciones, conserva la primera encontrada.
+
+## 10. Complejidad
+
+| Función | Complejidad temporal | Complejidad espacial |
+|---|---|---|
+| mejorSemanaBruta | O(nk) | O(1) |
+| mejorSemana | O(n) | O(1) |
+| parMasCercano | O(n log n) | O(n) |
+
+La función de dos punteros tiene complejidad total O(n log n) porque incluye el ordenamiento del catálogo.
+
+Si el arreglo ya estuviera ordenado y no fuera necesario copiarlo ni ordenarlo, el recorrido de dos punteros tendría complejidad O(n).
+
+## 11. Conclusión
+
+La ventana deslizante permite reutilizar resultados de bloques consecutivos y eliminar sumas repetidas.
+
+Dos punteros aprovecha el orden de los datos para descartar combinaciones que no pueden mejorar el resultado.
+
+Ambas técnicas reducen considerablemente el trabajo computacional frente a soluciones que prueban todas las combinaciones o recalculan cada bloque desde cero.
+
+Se identificó que elegir correctamente la estrategia de recorrido puede ser tan importante como elegir la estructura de datos.
