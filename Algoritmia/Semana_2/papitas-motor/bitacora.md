@@ -1147,3 +1147,77 @@ Este reto amplía el uso de la recursión mediante diferentes estrategias:
 La separación entre `sumarPrecios()` y `precioPaquete()` demuestra la importancia de dividir responsabilidades: una función resuelve el recorrido de los datos y otra aplica la regla de negocio.
 
 El catálogo puede seguir creciendo en profundidad sin necesidad de modificar las funciones recursivas.
+
+## MiniReto: Operaciones recursivas sobre listas enlazadas
+
+### Objetivo
+
+Implementar operaciones recursivas sobre la lista enlazada del motor clínico y compararlas con sus equivalentes iterativas, analizando el consumo de memoria de la pila de llamadas.
+
+### Implementaciones
+
+Se agregaron los siguientes métodos a `ListaEnlazada`:
+
+- `tamanioRecursivo()`: cuenta los nodos mediante llamadas recursivas.
+- `costoTotalRecursivo()`: suma el costo de las atenciones.
+- `buscarRecursivo(condicion)`: devuelve el primer dato que cumple una condición.
+- `imprimirAlReves()`: imprime los nodos desde el último hasta el primero.
+
+Cada operación utiliza una función auxiliar que recibe el nodo actual y tiene como caso base la referencia `null`.
+
+### La pila de llamadas y la impresión inversa
+
+Para implementar `imprimirAlReves()` se realizó la llamada recursiva antes de ejecutar `console.log()`.
+
+Esto hace que la función avance hasta el último nodo y, cuando alcanza el caso base, comience a regresar por las llamadas pendientes.
+
+La pila de llamadas conserva los contextos de ejecución de los nodos anteriores. Por esa razón, permite imprimir la lista en orden inverso sin utilizar arreglos ni pilas explícitas.
+
+### Verificación de resultados
+
+Se compararon las versiones iterativas y recursivas utilizando los historiales de Lola, Toby y Mía.
+
+| Mascota | Atenciones | Costo total |
+|---|---:|---:|
+| Lola | 3 | $275.000 |
+| Toby | 3 | $265.000 |
+| Mía | 2 | $280.000 |
+
+Las operaciones recursivas produjeron los mismos resultados que sus equivalentes iterativas.
+
+### Experimento de desbordamiento
+
+Se generó una lista enlazada con 100.000 atenciones y se ejecutó `tamanioRecursivo()` dentro de un bloque `try/catch`.
+
+**Resultado observado:** [Registrar aquí si se produjo el error y el mensaje exacto de la ejecución].
+
+El desbordamiento ocurre porque cada llamada recursiva necesita mantener un contexto de ejecución pendiente en la pila de llamadas. Al recorrer una lista muy grande, la profundidad de la recursión puede superar el límite permitido por el motor de JavaScript y producir `RangeError: Maximum call stack size exceeded`.
+
+La versión iterativa utiliza una variable para recorrer los nodos, por lo que no acumula una llamada por cada elemento.
+
+### Comparación de complejidad
+
+| Operación | Versión | Tiempo | Memoria auxiliar |
+|---|---|---:|---:|
+| Tamaño | Iterativa | O(1) | O(1) |
+| Tamaño | Recursiva | O(n) | O(n) |
+| Costo total | Iterativa | O(n) | O(1) |
+| Costo total | Recursiva | O(n) | O(n) |
+| Búsqueda | Iterativa | O(n) | O(1) |
+| Búsqueda | Recursiva | O(n) | O(n) |
+| Impresión inversa | Iterativa con pila | O(n) | O(n) |
+| Impresión inversa | Recursiva | O(n) | O(n) |
+
+### Decisiones de diseño
+
+Se conservarán como oficiales las versiones iterativas de tamaño, costo total y búsqueda. Estas operaciones pueden ejecutarse sobre historiales grandes sin consumir memoria proporcional a la cantidad de nodos en la pila de llamadas.
+
+Para la impresión inversa se conservará la implementación recursiva como demostración de la capacidad de la pila de llamadas para recorrer la estructura en sentido inverso sin utilizar estructuras auxiliares explícitas.
+
+### Conclusión
+
+La recursión permite expresar naturalmente operaciones sobre listas enlazadas, ya que cada nodo contiene una referencia al resto de la estructura.
+
+Sin embargo, la claridad del código no implica necesariamente un menor consumo de recursos. Las operaciones recursivas tienen un costo espacial O(n) debido a la pila de llamadas y pueden provocar desbordamientos cuando la lista es demasiado grande.
+
+La elección entre iteración y recursión debe considerar el tamaño de los datos, el consumo de memoria y la finalidad de cada operación.
