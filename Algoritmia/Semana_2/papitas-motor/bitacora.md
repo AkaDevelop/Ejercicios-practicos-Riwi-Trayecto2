@@ -607,3 +607,91 @@ En la cola enlazada, desencolar consiste en actualizar la referencia `frente` pa
 La implementación de una cola enlazada permite gestionar turnos respetando el orden de llegada y realizar operaciones de encolado y desencolado en tiempo constante.
 
 Este ejercicio demuestra cómo las referencias entre nodos permiten evitar operaciones costosas de reorganización de arreglos, especialmente cuando se manejan grandes cantidades de elementos.
+
+## MiniReto: Sistema de recepción con prioridad
+
+### 1. Objetivo
+
+Implementar un sistema de recepción veterinaria con dos colas FIFO independientes:
+
+- Urgencias: prioridad alta.
+- Consultas generales: prioridad normal.
+
+La política establece que las urgencias siempre se atienden antes que las consultas generales que estén esperando. Dentro de cada categoría se conserva el orden de llegada.
+
+Cada atención dura 20 minutos y existe un único consultorio.
+
+### 2. Cálculo manual
+
+Se convirtió cada hora de llegada a minutos desde las 8:00 para facilitar la simulación.
+
+| Mascota | Llegada | Tipo | Inicio de atención | Espera |
+|---|---:|---|---:|---:|
+| Toby | 08:00 | General | 08:00 | 0 |
+| Max | 08:05 | General | 09:20 | 75 |
+| Luna | 08:10 | Urgencia | 08:20 | 10 |
+| Simón | 08:20 | General | 09:40 | 80 |
+| Kira | 08:25 | Urgencia | 08:40 | 15 |
+| Nala | 08:40 | General | 10:00 | 80 |
+| Rocky | 09:00 | Urgencia | 09:00 | 0 |
+
+### 3. Traza de eventos
+
+| Hora | Evento | Decisión |
+|---|---|---|
+| 08:00 | Llega Toby | Comienza Toby |
+| 08:05 | Llega Max | Espera en generales |
+| 08:10 | Llega Luna | Espera en urgencias |
+| 08:20 | Termina Toby | Se atiende Luna |
+| 08:20 | Llega Simón | Espera en generales |
+| 08:25 | Llega Kira | Espera en urgencias |
+| 08:40 | Termina Luna | Se atiende Kira |
+| 08:40 | Llega Nala | Espera en generales |
+| 09:00 | Termina Kira | Se atiende Rocky |
+| 09:00 | Llega Rocky | Se registra antes de seleccionar al siguiente |
+| 09:20 | Termina Rocky | Se atiende Max |
+| 09:40 | Termina Max | Se atiende Simón |
+| 10:00 | Termina Simón | Se atiende Nala |
+| 10:20 | Termina Nala | Consultorio libre |
+
+### 4. Resultados de espera
+
+**Urgencias**
+
+- Luna: 10 minutos.
+- Kira: 15 minutos.
+- Rocky: 0 minutos.
+
+Promedio:
+
+(10 + 15 + 0) / 3 = 8,33 minutos.
+
+**Consultas generales**
+
+- Toby: 0 minutos.
+- Max: 75 minutos.
+- Simón: 80 minutos.
+- Nala: 80 minutos.
+
+Promedio:
+
+(0 + 75 + 80 + 80) / 4 = 58,75 minutos.
+
+### 5. Comparación entre cálculo manual y programa
+
+El cálculo manual y la simulación deben producir el mismo orden de atención y los mismos tiempos de espera.
+
+| Indicador | Cálculo manual | Programa |
+|---|---|---|
+| Orden de atención | Toby, Luna, Kira, Rocky, Max, Simón, Nala | Verificar ejecución |
+| Promedio de urgencias | 8,33 min | Verificar ejecución |
+| Promedio de generales | 58,75 min | Verificar ejecución |
+| Fin de la última atención | 10:20 | Verificar ejecución |
+
+No se documenta una discrepancia hasta comprobar la ejecución real del programa.
+
+### 6. Conclusión
+
+La separación en dos colas permite implementar prioridades sin perder el comportamiento FIFO dentro de cada categoría.
+
+La simulación por eventos permite modelar la llegada de pacientes y la disponibilidad del consultorio. También evita atender a una mascota antes de su llegada y garantiza que una urgencia que esté esperando tenga prioridad al liberarse el consultorio.
