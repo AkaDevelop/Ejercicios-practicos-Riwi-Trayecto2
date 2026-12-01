@@ -9,7 +9,5 @@ class Nodo {
 
 
 
-module.exports = {
-    Nodo,
+module.exports =  Nodo
 
-}

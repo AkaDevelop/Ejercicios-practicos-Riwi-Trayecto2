@@ -1,16 +1,79 @@
-class cabeza {
-    aregarAlFinal(dato) {
+const Nodo = require("../estructuras/Nodo.js");
+
+class ListaEnlazada {
+    constructor() {
+
+
+        this.cabeza = null;
+        this.cola = null;
+        this.tamanio = 0;
 
     }
-}
 
-class cola {
-    agregarAlInicio(dato){
+    agregarAlFinal(dato) {
+        const nuevoNodo = new Nodo(dato);
+
         
+        if (this.estaVacia()) {
+            this.cabeza = nuevoNodo;
+            this.cola = nuevoNodo;
+        } else {
+
+            
+            this.cola.siguiente = nuevoNodo;
+            this.cola = nuevoNodo;
+
+
+
+
+        }
+
+        this.tamanio++;
     }
 
+    agregarAlInicio(dato) {
+        const nuevoNodo = new Nodo(dato);
+
+
+
+        nuevoNodo.siguiente = this.cabeza;
+
+        this.cabeza = nuevoNodo;
+
+
+        if (this.cola === null) {
+            this.cola = nuevoNodo;
+        }
+
+        this.tamanio++;
+    }
+
+    recorrer(callback) {
+        let actual = this.cabeza;
+
+        while (actual !== null) {
+            callback(actual.dato);
+            actual = actual.siguiente;
+        }
+    }
+
+    aArreglo() {
+        const resultado = [];
+
+        this.recorrer((dato) => {
+            resultado.push(dato);
+        });
+
+        return resultado;
+    }
+
+    estaVacia() {
+        return this.tamanio === 0;
+    }
+
+    obtenerTamanio() {
+        return this.tamanio;
+    }
 }
 
-class tamanio {
-
-}
+module.exports = ListaEnlazada;
