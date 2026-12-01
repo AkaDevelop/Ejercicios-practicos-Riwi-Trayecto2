@@ -117,6 +117,127 @@ function profundidad(categoria) {
     return 1 + profundidadMaxima;
 }
 
+
+// =====================================
+// 4. BUSCAR UN SERVICIO
+// =====================================
+
+function buscarServicio(categoria, nombre) {
+    // Buscar primero en los servicios de la categoría actual.
+    for (const servicio of categoria.servicios) {
+        if (servicio.nombre === nombre) {
+            return servicio;
+        }
+    }
+
+    // Si no está aquí, buscar en las subcategorías.
+    for (const subcategoria of categoria.subcategorias) {
+        const encontrado = buscarServicio(subcategoria, nombre);
+
+        // Retorno temprano: no seguimos buscando.
+        if (encontrado !== null) {
+            return encontrado;
+        }
+    }
+
+    // Ninguna categoría contiene el servicio.
+    return null;
+}
+
+// =====================================
+// 5. OBTENER LA RUTA DE UN SERVICIO
+// =====================================
+
+function rutaDeServicio(categoria, nombre, rutaActual = []) {
+    // Construimos la ruta hasta la categoría actual.
+    const ruta = [...rutaActual, categoria.nombre];
+
+    // Comprobamos los servicios de esta categoría.
+    for (const servicio of categoria.servicios) {
+        if (servicio.nombre === nombre) {
+            return [...ruta, servicio.nombre];
+        }
+    }
+
+    // Buscamos en las subcategorías.
+    for (const subcategoria of categoria.subcategorias) {
+        const rutaEncontrada = rutaDeServicio(
+            subcategoria,
+            nombre,
+            ruta
+        );
+
+        if (rutaEncontrada !== null) {
+            return rutaEncontrada;
+        }
+    }
+
+    return null;
+}
+
+// =====================================
+// 6. SUMAR PRECIOS RECURSIVAMENTE
+// =====================================
+
+function sumarPrecios(categoria) {
+    let total = 0;
+
+    // Sumar servicios de la categoría actual.
+    for (const servicio of categoria.servicios) {
+        total += servicio.precio;
+    }
+
+    // Sumar servicios de todas las subcategorías.
+    for (const subcategoria of categoria.subcategorias) {
+        total += sumarPrecios(subcategoria);
+    }
+
+    return total;
+}
+
+// =====================================
+// 7. CALCULAR PRECIO DEL PAQUETE
+// =====================================
+
+function precioPaquete(categoria) {
+    const subtotal = sumarPrecios(categoria);
+
+    // Aplicar el descuento una sola vez.
+    const descuento = subtotal * 0.10;
+
+    return subtotal - descuento;
+}
+
+// =====================================
+// 8. BUSCAR SERVICIOS EN UN RANGO
+// =====================================
+
+function serviciosEnRango(categoria, min, max) {
+    const encontrados = [];
+
+    // Revisar servicios de la categoría actual.
+    for (const servicio of categoria.servicios) {
+        if (servicio.precio >= min && servicio.precio <= max) {
+            encontrados.push(servicio);
+        }
+    }
+
+    // Buscar en todas las subcategorías.
+    for (const subcategoria of categoria.subcategorias) {
+        const resultado = serviciosEnRango(
+            subcategoria,
+            min,
+            max
+        );
+
+        encontrados.push(...resultado);
+    }
+
+    return encontrados;
+}
+
+
+
 // =====================================
 // PRUEBAS DEL CATÁLOGO ORIGINAL
 // =====================================
@@ -174,9 +295,14 @@ console.log("\nListado actualizado:");
 
 listarCatalogo(catalogo);
 
+
 module.exports = {
     catalogo,
     contarServicios,
     listarCatalogo,
-    profundidad
+    profundidad,
+    buscarServicio,
+    rutaDeServicio,
+    precioPaquete,
+    serviciosEnRango
 };
