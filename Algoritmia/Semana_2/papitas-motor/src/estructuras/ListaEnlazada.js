@@ -13,13 +13,13 @@ class ListaEnlazada {
     agregarAlFinal(dato) {
         const nuevoNodo = new Nodo(dato);
 
-        
+
         if (this.estaVacia()) {
             this.cabeza = nuevoNodo;
             this.cola = nuevoNodo;
         } else {
 
-            
+
             this.cola.siguiente = nuevoNodo;
             this.cola = nuevoNodo;
 
@@ -73,6 +73,84 @@ class ListaEnlazada {
 
     obtenerTamanio() {
         return this.tamanio;
+    }
+
+    buscar(condicion) {
+        let actual = this.cabeza;
+
+        while (actual !== null) {
+            if (condicion(actual.dato)) {
+                return actual.dato;
+            }
+
+            actual = actual.siguiente;
+        }
+
+        return null;
+    }
+
+    insertarDespuesDe(condicion, dato) {
+        let actual = this.cabeza;
+
+        while (actual !== null) {
+            if (condicion(actual.dato)) {
+                const nuevoNodo = new Nodo(dato);
+
+                nuevoNodo.siguiente = actual.siguiente;
+                actual.siguiente = nuevoNodo;
+
+                if (actual === this.cola) {
+                    this.cola = nuevoNodo;
+                }
+
+                this.tamanio++;
+
+                return true;
+            }
+
+            actual = actual.siguiente;
+        }
+
+        return false;
+    }
+    
+    eliminar(condicion) {
+        let anterior = null;
+        let actual = this.cabeza;
+
+        while (actual !== null) {
+
+            if (condicion(actual.dato)) {
+
+                // Caso 1: eliminar la cabeza
+                if (anterior === null) {
+                    this.cabeza = actual.siguiente;
+                } else {
+                    // Caso 2: eliminar un nodo intermedio o la cola
+                    anterior.siguiente = actual.siguiente;
+                }
+
+                // Si eliminamos la cola, actualizamos la referencia
+                if (actual === this.cola) {
+                    this.cola = anterior;
+                }
+
+                this.tamanio--;
+
+                // Si la lista quedó vacía, ambas referencias deben ser null
+                if (this.tamanio === 0) {
+                    this.cabeza = null;
+                    this.cola = null;
+                }
+
+                return actual.dato;
+            }
+
+            anterior = actual;
+            actual = actual.siguiente;
+        }
+
+        return null;
     }
 }
 

@@ -55,13 +55,13 @@ const ventas = [
 ### Comparaciones realizadas
 
 | Iteración externa (i) | Comparaciones internas (j) | Comparaciones de clientes |
-| --- | --- | --- |
-| 0 | 1, 2, 3, 4 | 4 |
-| 1 | 2, 3, 4 | 3 |
-| 2 | 3, 4 | 2 |
-| 3 | 4 | 1 |
-| 4 | Ninguna | 0 |
-| **Total** | | **10** |
+| --------------------- | -------------------------- | ------------------------- |
+| 0                     | 1, 2, 3, 4                 | 4                         |
+| 1                     | 2, 3, 4                    | 3                         |
+| 2                     | 3, 4                       | 2                         |
+| 3                     | 4                          | 1                         |
+| 4                     | Ninguna                    | 0                         |
+| **Total**             |                            | **10**                    |
 
 ### Resultado
 
@@ -99,24 +99,24 @@ for (const n of cantidades) {
 ### Registro de resultados
 
 | Cantidad de ventas (n) | Tiempo de ejecución |
-| ---: | ---: |
-| 1.000 | 16.494ms |
-| 2.000 | 94.241ms |
-| 4.000 | 94.656ms |
-| 8.000 | 376.071ms |
-| 16.000 | 1.747s |
+| ---------------------: | ------------------: |
+|                  1.000 |            16.494ms |
+|                  2.000 |            94.241ms |
+|                  4.000 |            94.656ms |
+|                  8.000 |           376.071ms |
+|                 16.000 |              1.747s |
 
 ## 5. Análisis del crecimiento
 
 Al duplicar la cantidad de registros, el número de comparaciones de los ciclos anidados aumenta aproximadamente cuatro veces.
 
 | Cantidad de ventas | Comparaciones de los ciclos |
-| ---: | ---: |
-| 1.000 | 499.500 |
-| 2.000 | 1.999.000 |
-| 4.000 | 7.998.000 |
-| 8.000 | 31.996.000 |
-| 16.000 | 127.992.000 |
+| -----------------: | --------------------------: |
+|              1.000 |                     499.500 |
+|              2.000 |                   1.999.000 |
+|              4.000 |                   7.998.000 |
+|              8.000 |                  31.996.000 |
+|             16.000 |                 127.992.000 |
 
 Esto sucede porque el número de comparaciones depende del cuadrado de la cantidad de registros.
 
@@ -149,10 +149,10 @@ Tiempo recurrentes: 1:13.902 (m:ss.mmm) Ejecutado.
 
 Antes de ejecutar la prueba con 100.000 registros, se comprobó que la estimación es inferior a dos minutos (120.000 ms).
 
-| Cantidad de ventas | Tiempo estimado | ¿Ejecutar? |
-| ---: | ---: | --- |
-| 100.000 |  1:13.902 (m:ss.mmm) | Solo si es inferior a 120.000 ms |
-| 1.000.000 | 15:13.902 (m:ss.mmm) | No se ejecuta, por el costo que tiene... |
+| Cantidad de ventas |      Tiempo estimado | ¿Ejecutar?                               |
+| -----------------: | -------------------: | ---------------------------------------- |
+|            100.000 |  1:13.902 (m:ss.mmm) | Solo si es inferior a 120.000 ms         |
+|          1.000.000 | 15:13.902 (m:ss.mmm) | No se ejecuta, por el costo que tiene... |
 
 ## 7. Identificación del costo oculto: `includes()`
 
@@ -269,12 +269,12 @@ function totalCiudadUnaPasada(ventas, ciudad) {
 
 ### Comparación de ambas versiones
 
-| Característica | `totalCiudadCadena()` | `totalCiudadUnaPasada()` |
-| --- | ---: | ---: |
-| Recorridos principales | 3 | 1 |
-| Arreglos nuevos | 2 | 0 |
-| Complejidad temporal | O(n) | O(n) |
-| Complejidad espacial | O(n) | O(1) |
+| Característica         | `totalCiudadCadena()` | `totalCiudadUnaPasada()` |
+| ---------------------- | --------------------: | -----------------------: |
+| Recorridos principales |                     3 |                        1 |
+| Arreglos nuevos        |                     2 |                        0 |
+| Complejidad temporal   |                  O(n) |                     O(n) |
+| Complejidad espacial   |                  O(n) |                     O(1) |
 
 ## 10.2. ¿Por qué ambas versiones son O(n)?
 
@@ -304,17 +304,17 @@ La complejidad espacial permite identificar cuánta memoria adicional necesita u
 
 Se clasifican las funciones según si utilizan memoria constante O(1) o memoria proporcional a los datos O(n).
 
-| Función | Complejidad espacial | Por qué |
-| --- | --- | --- |
-| `generarVentas` | O(n) | Crea un arreglo que almacena los n registros generados. |
-| `totalVendido` | O(1) | Utiliza variables acumuladoras y un contador, sin crear arreglos adicionales. |
-| `ventaMayor` | O(1) | Mantiene una referencia al registro mayor y un contador. |
-| `totalPorCiudad` | O(1) | Crea un `Map` de tamaño fijo con cuatro ciudades y otro `Map` de un solo elemento. |
-| `primeraVenta` | O(1) | Devuelve una referencia al primer registro sin crear estructuras adicionales. |
-| `clientesRecurrentes` | O(n) | Crea un arreglo donde almacena los clientes recurrentes. En el peor caso puede contener una cantidad proporcional a n. |
-| `totalCiudadCadena` | O(n) | Crea un arreglo con `map()` y otro con `filter()`. |
-| `totalCiudadUnaPasada` | O(1) | Recorre el arreglo original una vez. |
-| `topProductosPorValor` | O(n) | Crea una copia de los registros con `map()` y un arreglo adicional con `slice()`. |
+| Función                | Complejidad espacial | Por qué                                                                                                                |
+| ---------------------- | -------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `generarVentas`        | O(n)                 | Crea un arreglo que almacena los n registros generados.                                                                |
+| `totalVendido`         | O(1)                 | Utiliza variables acumuladoras y un contador, sin crear arreglos adicionales.                                          |
+| `ventaMayor`           | O(1)                 | Mantiene una referencia al registro mayor y un contador.                                                               |
+| `totalPorCiudad`       | O(1)                 | Crea un `Map` de tamaño fijo con cuatro ciudades y otro `Map` de un solo elemento.                                     |
+| `primeraVenta`         | O(1)                 | Devuelve una referencia al primer registro sin crear estructuras adicionales.                                          |
+| `clientesRecurrentes`  | O(n)                 | Crea un arreglo donde almacena los clientes recurrentes. En el peor caso puede contener una cantidad proporcional a n. |
+| `totalCiudadCadena`    | O(n)                 | Crea un arreglo con `map()` y otro con `filter()`.                                                                     |
+| `totalCiudadUnaPasada` | O(1)                 | Recorre el arreglo original una vez.                                                                                   |
+| `topProductosPorValor` | O(n)                 | Crea una copia de los registros con `map()` y un arreglo adicional con `slice()`.                                      |
 
 ### Observaciones sobre la memoria adicional
 
@@ -415,10 +415,10 @@ La implementación original se limitó a los volúmenes razonables para evitar t
 
 ## 7. Mediciones de rendimiento
 
-| Ventas | Original | Set | Map |
-|---:|---:|---:|---:|
-| 1.000 | [10.634ms] | [0.298ms] | [0.298ms] |
-| 10.000 | No ejecutado | [1.903ms] | [2.759ms] |
+|  Ventas |     Original |        Set |        Map |
+| ------: | -----------: | ---------: | ---------: |
+|   1.000 |   [10.634ms] |  [0.298ms] |  [0.298ms] |
+|  10.000 | No ejecutado |  [1.903ms] |  [2.759ms] |
 | 100.000 | No ejecutado | [21.791ms] | [14.187ms] |
 
 Los tiempos se obtuvieron utilizando `console.time()` y `console.timeEnd()`.
@@ -486,9 +486,9 @@ Complejidad espacial: O(1).
 
 Con k = 7:
 
-| Ventana | Operación | Total |
-|---|---|---:|
-| Días 1-7 | Suma inicial | 3.230 |
+| Ventana  | Operación         | Total |
+| -------- | ----------------- | ----: |
+| Días 1-7 | Suma inicial      | 3.230 |
 | Días 2-8 | 3.230 - 320 + 300 | 3.210 |
 | Días 3-9 | 3.210 - 410 + 290 | 3.090 |
 
@@ -506,9 +506,9 @@ También se preparó una prueba con 100.000 días generados aleatoriamente.
 
 ## 6. Mediciones de rendimiento
 
-| Cantidad de días | Fuerza bruta | Sliding Window |
-|---:|---:|---:|
-| 100.000 | [Completar con medición real] | [Completar con medición real] |
+| Cantidad de días |                  Fuerza bruta |                Sliding Window |
+| ---------------: | ----------------------------: | ----------------------------: |
+|          100.000 | [Completar con medición real] | [Completar con medición real] |
 
 Las mediciones se realizaron mediante console.time() y console.timeEnd().
 
@@ -535,11 +535,11 @@ El proceso termina cuando los punteros se encuentran.
 
 ## 9. Resultados de las pruebas
 
-| Presupuesto | Resultado | Total |
-|---:|---|---:|
-| 100.000 | Filtros de papel x100 + Origen Huila 1 kg | 97.000 |
-| 140.000 | Origen Sierra 500 g + Prensa francesa | 140.000 |
-| 40.000 | Sin combinación | null |
+| Presupuesto | Resultado                                 |   Total |
+| ----------: | ----------------------------------------- | ------: |
+|     100.000 | Filtros de papel x100 + Origen Huila 1 kg |  97.000 |
+|     140.000 | Origen Sierra 500 g + Prensa francesa     | 140.000 |
+|      40.000 | Sin combinación                           |    null |
 
 La función nunca devuelve una combinación que supere el presupuesto.
 
@@ -547,11 +547,11 @@ En caso de empate entre combinaciones, conserva la primera encontrada.
 
 ## 10. Complejidad
 
-| Función | Complejidad temporal | Complejidad espacial |
-|---|---|---|
-| mejorSemanaBruta | O(nk) | O(1) |
-| mejorSemana | O(n) | O(1) |
-| parMasCercano | O(n log n) | O(n) |
+| Función          | Complejidad temporal | Complejidad espacial |
+| ---------------- | -------------------- | -------------------- |
+| mejorSemanaBruta | O(nk)                | O(1)                 |
+| mejorSemana      | O(n)                 | O(1)                 |
+| parMasCercano    | O(n log n)           | O(n)                 |
 
 La función de dos punteros tiene complejidad total O(n log n) porque incluye el ordenamiento del catálogo.
 

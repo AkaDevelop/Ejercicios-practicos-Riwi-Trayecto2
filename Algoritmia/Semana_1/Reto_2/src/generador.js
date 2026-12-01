@@ -174,15 +174,15 @@ function totalCiudadUnaPasada(ventas, ciudad) {
   }));*/
   const ciudadBuscada = ciudad.trim().toLowerCase();
   let cantidadTotal = 0;
-  for(const venta of ventas){
-    if(venta.ciudad.trim().toLowerCase() === ciudadBuscada){
-        cantidadTotal += venta.cantidad
-        //console.log(venta)
+  for (const venta of ventas) {
+    if (venta.ciudad.trim().toLowerCase() === ciudadBuscada) {
+      cantidadTotal += venta.cantidad
+      //console.log(venta)
     }
     //console.log(venta)
   }
 
-  return console.table([{"ciudad": ciudad, "total de ventas": cantidadTotal}]);
+  return console.table([{ "ciudad": ciudad, "total de ventas": cantidadTotal }]);
 }
 
 module.exports = {

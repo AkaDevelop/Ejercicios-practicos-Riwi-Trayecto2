@@ -61,7 +61,7 @@ function ventasPorCiudad(ventas, ciudad) {
     ]
   )
   for (const venta of ventas) {
-    
+
   }
   console.log(ventas_ciudad);
 

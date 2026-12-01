@@ -1,11 +1,11 @@
 const ventas = require("../../Reto_1/src/datos.js")
 const { generarVentas } = require("../../Reto_2/src/generador.js")
 const { clientesRecurrentes } = require("../../Reto_2/src/generador.js")
-const  catalogo = require("../src/catalogo.js")
+const catalogo = require("../src/catalogo.js")
 
 const ventasDiarias = [320, 410, 280, 390, 510, 620, 700, 300, 290, 450,
-480, 530, 610, 680, 350, 330, 420, 470, 560, 640,
-710, 380, 360, 440, 500, 590, 650, 720, 400, 370];
+    480, 530, 610, 680, 350, 330, 420, 470, 560, 640,
+    710, 380, 360, 440, 500, 590, 650, 720, 400, 370];
 
 function clientesRecurrentesSet(ventas) {
     //Vamos creando dos sets mientras comparamos.
@@ -369,15 +369,15 @@ function medirRendimiento() {
 
 }
 console.table(comboRegalo(catalogo, 68000));
-console.table({"Total de clientes únicos:": comprasPorCliente(ventas).size});
+console.table({ "Total de clientes únicos:": comprasPorCliente(ventas).size });
 console.table(productoEstrellaPorCiudad(ventas));
-console.table({"Primer cliente único": primerClienteUnico(ventas)});
+console.table({ "Primer cliente único": primerClienteUnico(ventas) });
 medirRendimiento();
 console.time("Bruta")
 
-console.table(mejorSemanaBruta(ventasDiarias,20));
+console.table(mejorSemanaBruta(ventasDiarias, 20));
 console.timeEnd("Bruta")
 console.time("Optimizado");
-console.table(mejorSemana(ventasDiarias,20));
+console.table(mejorSemana(ventasDiarias, 20));
 console.timeEnd("Optimizado")
-console.table(parMasCercano(catalogo,85000));
+console.table(parMasCercano(catalogo, 85000));

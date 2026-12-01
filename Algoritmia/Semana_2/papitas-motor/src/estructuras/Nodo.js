@@ -1,5 +1,5 @@
 class Nodo {
-    constructor(dato){
+    constructor(dato) {
         this.dato = dato;
         this.siguiente = null;
     }
@@ -9,5 +9,5 @@ class Nodo {
 
 
 
-module.exports =  Nodo
+module.exports = Nodo
 

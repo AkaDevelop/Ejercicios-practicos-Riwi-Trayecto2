@@ -259,3 +259,139 @@ Las inserciones son O(1) porque se utilizan referencias directas a la cabeza y a
 - El callback permite reutilizar el recorrido para diferentes operaciones.
 - El tamaño debe actualizarse después de cada inserción.
 - La conversión a arreglo facilita las pruebas, pero la estructura principal continúa siendo una lista enlazada.
+
+# Reto — Búsqueda, inserción y eliminación en listas enlazadas
+
+## 1. Objetivo
+
+Ampliar la lista simplemente enlazada para permitir buscar, insertar después de un nodo determinado y eliminar elementos sin perder la conexión entre los nodos restantes.
+
+## 2. Diagramas de eliminación
+
+### Eliminar la cabeza
+
+Antes:
+
+```text
+cabeza       cola
+   |           |
+   v           v
+  [A] → [B] → [C] → null
+```
+
+Después:
+
+```text
+cabeza   cola
+   |       |
+   v       v
+  [B] → [C] → null
+```
+
+Se actualiza `cabeza` para que apunte al siguiente nodo.
+
+### Eliminar un nodo intermedio
+
+Antes:
+
+```text
+cabeza           cola
+   |               |
+   v               v
+  [A] → [B] → [C] → null
+```
+
+Después:
+
+```text
+cabeza       cola
+   |           |
+   v           v
+  [A] ─────→ [C] → null
+```
+
+Se modifica la referencia del nodo anterior para que apunte al siguiente del nodo eliminado.
+
+### Eliminar la cola
+
+Antes:
+
+```text
+cabeza                 cola
+   |                     |
+   v                     v
+  [A] → [B] → [C] → [D] → null
+```
+
+Después:
+
+```text
+cabeza       cola
+   |           |
+   v           v
+  [A] → [B] → [C] → null
+```
+
+Se actualiza el enlace del nodo anterior a `null` y la cola pasa a apuntar a ese nodo.
+
+## 3. Métodos implementados
+
+### buscar(condicion)
+
+Recorre la lista hasta encontrar el primer dato que cumpla la condición. Devuelve el dato encontrado o `null`.
+
+### insertarDespuesDe(condicion, dato)
+
+Busca el primer nodo que cumpla la condición y conecta un nuevo nodo después de él. Si se inserta después de la cola, actualiza la referencia `cola`.
+
+Devuelve `true` cuando inserta y `false` cuando no encuentra el nodo.
+
+### eliminar(condicion)
+
+Utiliza las referencias `anterior` y `actual` para localizar el nodo y reconectar la lista.
+
+Devuelve el dato eliminado o `null` cuando no encuentra coincidencias.
+
+## 4. Casos borde verificados
+
+1. Eliminar en una lista vacía.
+2. Eliminar el único nodo.
+3. Eliminar la cabeza.
+4. Eliminar la cola.
+5. Intentar eliminar un dato inexistente.
+6. Insertar después de la cola.
+
+También se verificaron la búsqueda y la inserción intermedia.
+
+Después de las operaciones se comprobaron las referencias de cabeza y cola, el tamaño y el orden de los datos.
+
+## 5. Complejidad algorítmica
+
+Sea `n` la cantidad de nodos.
+
+| Método | Tiempo | Espacio auxiliar |
+|---|---|---|
+| buscar | O(n) | O(1) |
+| insertarDespuesDe | O(n) | O(1) |
+| eliminar | O(n) | O(1) |
+
+Las operaciones necesitan recorrer la lista para encontrar el nodo que cumple la condición.
+
+La modificación de referencias una vez encontrado el nodo es O(1).
+
+## 6. ¿Por qué eliminar la cola requiere recorrer?
+
+Aunque la lista conserva una referencia directa a la cola, esta referencia no permite conocer el nodo anterior.
+
+Como cada nodo solamente tiene una referencia `siguiente`, no es posible desplazarse hacia atrás.
+
+Por eso se recorre desde la cabeza utilizando `anterior` y `actual`. Al encontrar la cola, el nodo anterior se convierte en la nueva cola y su referencia `siguiente` pasa a ser `null`.
+
+## 7. Conclusiones
+
+- Las referencias deben actualizarse cuidadosamente para conservar la integridad de la lista.
+- Eliminar la cabeza requiere actualizar `cabeza`.
+- Eliminar la cola requiere actualizar `cola` y el enlace del nodo anterior.
+- Una lista vacía debe conservar cabeza y cola en `null`.
+- El tamaño debe disminuir únicamente cuando se elimina un nodo.
+- Los callbacks permiten definir condiciones reutilizables sin acoplar la lista a un tipo de dato específico.
