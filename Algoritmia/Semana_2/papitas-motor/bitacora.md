@@ -15,11 +15,11 @@ Se creó la clase `Nodo`, que contiene dos propiedades:
 
 Se crearon tres nodos:
 
-| Fecha | Motivo | Veterinario | Costo |
-|---|---|---|---:|
-| 02/02 | Vacunación | Dra. Ríos | $85.000 |
-| 15/03 | Control de peso | Dr. Gómez | $40.000 |
-| 20/05 | Limpieza dental | Dra. Ríos | $150.000 |
+| Fecha | Motivo          | Veterinario |    Costo |
+| ----- | --------------- | ----------- | -------: |
+| 02/02 | Vacunación      | Dra. Ríos   |  $85.000 |
+| 15/03 | Control de peso | Dr. Gómez   |  $40.000 |
+| 20/05 | Limpieza dental | Dra. Ríos   | $150.000 |
 
 Costo total: **$275.000**.
 
@@ -82,12 +82,12 @@ Esto sucede porque la cabeza ya no tiene una referencia que permita llegar al se
 
 Sea `n` la cantidad de nodos:
 
-| Operación | Complejidad |
-|---|---|
-| Crear un nodo | O(1) |
-| Enlazar dos nodos | O(1) |
-| Recorrer el historial | O(n) |
-| Calcular el costo total | O(n) |
+| Operación               | Complejidad |
+| ----------------------- | ----------- |
+| Crear un nodo           | O(1)        |
+| Enlazar dos nodos       | O(1)        |
+| Recorrer el historial   | O(n)        |
+| Calcular el costo total | O(n)        |
 
 El recorrido utiliza O(1) de espacio auxiliar, porque solamente necesita una referencia temporal y un acumulador.
 
@@ -241,14 +241,14 @@ Las pruebas comprueban la cabeza, la cola, el tamaño y el orden de los datos.
 
 ## 6. Complejidad algorítmica
 
-| Método | Complejidad temporal | Complejidad espacial auxiliar |
-|---|---|---|
-| agregarAlFinal | O(1) | O(1) |
-| agregarAlInicio | O(1) | O(1) |
-| recorrer | O(n) | O(1) |
-| aArreglo | O(n) | O(n) |
-| estaVacia | O(1) | O(1) |
-| obtenerTamanio | O(1) | O(1) |
+| Método          | Complejidad temporal | Complejidad espacial auxiliar |
+| --------------- | -------------------- | ----------------------------- |
+| agregarAlFinal  | O(1)                 | O(1)                          |
+| agregarAlInicio | O(1)                 | O(1)                          |
+| recorrer        | O(n)                 | O(1)                          |
+| aArreglo        | O(n)                 | O(n)                          |
+| estaVacia       | O(1)                 | O(1)                          |
+| obtenerTamanio  | O(1)                 | O(1)                          |
 
 Las inserciones son O(1) porque se utilizan referencias directas a la cabeza y a la cola, sin recorrer la estructura.
 
@@ -369,11 +369,11 @@ Después de las operaciones se comprobaron las referencias de cabeza y cola, el 
 
 Sea `n` la cantidad de nodos.
 
-| Método | Tiempo | Espacio auxiliar |
-|---|---|---|
-| buscar | O(n) | O(1) |
-| insertarDespuesDe | O(n) | O(1) |
-| eliminar | O(n) | O(1) |
+| Método            | Tiempo | Espacio auxiliar |
+| ----------------- | ------ | ---------------- |
+| buscar            | O(n)   | O(1)             |
+| insertarDespuesDe | O(n)   | O(1)             |
+| eliminar          | O(n)   | O(1)             |
 
 Las operaciones necesitan recorrer la lista para encontrar el nodo que cumple la condición.
 
@@ -395,3 +395,105 @@ Por eso se recorre desde la cabeza utilizando `anterior` y `actual`. Al encontra
 - Una lista vacía debe conservar cabeza y cola en `null`.
 - El tamaño debe disminuir únicamente cuando se elimina un nodo.
 - Los callbacks permiten definir condiciones reutilizables sin acoplar la lista a un tipo de dato específico.
+  # Patitas Motor v0.1 — Integración de historiales clínicos
+
+## 1. Objetivo
+
+Integrar los historiales clínicos de varias mascotas mediante una estructura de registro que administra una lista enlazada independiente para cada paciente.
+
+## 2. Arquitectura
+
+El proyecto utiliza composición de clases:
+
+- `Nodo`: almacena los datos de una atención y la referencia al siguiente nodo.
+- `ListaEnlazada`: administra la cabeza, cola y tamaño de cada historial.
+- `RegistroClinico`: mantiene un Map que relaciona cada mascota con su historial.
+- `reporte.js`: carga los datos y genera los reportes clínicos.
+
+Representación:
+
+```text
+RegistroClinico
+      |
+      v
+     Map
+      |
+      ├── Lola (gata) ──> ListaEnlazada
+      |                       |
+      |                       v
+      |                 [Atención 1]
+      |                       |
+      |                       v
+      |                 [Atención 2]
+      |                       |
+      |                       v
+      |                 [Atención 3] → null
+      |
+      ├── Toby (perro) ──> ListaEnlazada
+      |                       |
+      |                       v
+      |                 [Atención 1] → ...
+      |
+      └── Mía (gata) ──> ListaEnlazada
+                              |
+                              v
+                        [Atención 1] → ...
+```
+
+## 3. Datos digitalizados
+
+| Mascota      | Atenciones | Costo total | Última vacunación |
+| ------------ | ---------: | ----------: | ----------------- |
+| Lola (gata)  |          3 |    $275.000 | 02/02             |
+| Toby (perro) |          3 |    $265.000 | 05/04             |
+| Mía (gata)   |          2 |    $280.000 | Sin registro      |
+
+Total de pacientes: 3.
+
+Total de atenciones: 8.
+
+Costo acumulado: $820.000.
+
+## 4. Búsqueda de la última vacunación
+
+El método `buscar()` devuelve la primera coincidencia encontrada desde la cabeza.
+
+Como los historiales están almacenados cronológicamente desde la fecha más antigua hasta la más reciente, no basta con utilizar una búsqueda convencional para encontrar la última vacunación.
+
+Se realiza un primer recorrido para identificar la fecha más reciente y luego se utiliza `buscar()` para recuperar la atención correspondiente.
+
+Este procedimiento tiene complejidad O(n) temporal y O(1) espacio auxiliar.
+
+## 5. Comparación entre lista enlazada y arreglo
+
+| Operación                   | Lista enlazada | Arreglo         |
+| --------------------------- | -------------- | --------------- |
+| Agregar al final            | O(1)           | O(1) amortizado |
+| Agregar al inicio           | O(1)           | O(n)            |
+| Acceder a posición k        | O(n)           | O(1)            |
+| Buscar un dato              | O(n)           | O(n)            |
+| Eliminar el primer elemento | O(1)           | O(n)            |
+
+### Análisis
+
+La lista enlazada permite insertar y eliminar elementos al inicio sin desplazar los elementos restantes.
+
+La referencia a la cola permite agregar elementos al final en tiempo constante.
+
+En cambio, los arreglos permiten acceder directamente a un elemento mediante su índice, mientras que una lista enlazada necesita recorrer sus nodos.
+
+Las dos estructuras tienen ventajas dependiendo de las operaciones que necesite el sistema.
+
+## 6. Conclusiones
+
+- La composición permite construir funcionalidades más complejas utilizando estructuras reutilizables.
+- El Map permite relacionar cada mascota con su historial clínico.
+- Cada mascota mantiene una lista enlazada independiente.
+- El recorrido permite generar reportes sin depender de índices.
+- La comparación entre estructuras ayuda a elegir la representación adecuada según las operaciones requeridas.
+
+## 7. Versión
+
+**Patitas Motor v0.1**
+
+Primera versión integrada del motor de historiales clínicos.
