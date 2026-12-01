@@ -789,3 +789,156 @@ La combinación de dos pilas permite implementar un mecanismo de deshacer y reha
 El uso de acciones reversibles permite conservar la información necesaria para restaurar el estado anterior y mantener el orden de las atenciones.
 
 La regla de limpiar la pila de rehacer después de una nueva acción garantiza que el comportamiento sea equivalente al de un editor convencional.
+
+# MiniReto 9 — Catálogo de servicios con recursión
+
+## Objetivo
+
+Implementar funciones recursivas para recorrer un catálogo veterinario representado mediante objetos anidados.
+
+Cada categoría contiene:
+- `nombre`: nombre de la categoría.
+- `servicios`: arreglo de servicios con nombre y precio.
+- `subcategorias`: arreglo de categorías que conservan la misma estructura.
+
+El objetivo es contar servicios, listar la jerarquía y calcular la profundidad del catálogo sin establecer una cantidad fija de niveles.
+
+## 1. Diseño recursivo
+
+### Función `contarServicios(categoria)`
+
+**Caso base:**
+
+Cuando una categoría no tiene subcategorías, no se realizan más llamadas recursivas. El resultado corresponde a la cantidad de servicios propios.
+
+**Reducción:**
+
+Se invoca la misma función para cada subcategoría, resolviendo progresivamente ramas más pequeñas del catálogo.
+
+**Combinación:**
+
+Se suman los servicios propios de la categoría actual con los resultados obtenidos de todas sus subcategorías.
+
+**Complejidad:**
+- Tiempo: O(n), porque cada categoría y sus servicios se recorren una vez.
+- Pila de llamadas: O(h), donde h es la profundidad máxima del catálogo.
+
+### Función `listarCatalogo(categoria, nivel)`
+
+**Caso base:**
+
+Cuando no existen subcategorías, el ciclo `for...of` no ejecuta iteraciones adicionales y la llamada termina.
+
+**Reducción:**
+
+Se invoca la función para cada subcategoría, incrementando el nivel de profundidad.
+
+**Combinación:**
+
+Se imprime primero la categoría actual, después sus servicios y finalmente se recorren sus subcategorías con una sangría adicional.
+
+Se utiliza `"  ".repeat(nivel)` para generar la sangría.
+
+**Complejidad:**
+- Tiempo: O(n + s), donde n es la cantidad de categorías y s la cantidad de servicios.
+- Pila de llamadas: O(h).
+
+### Función `profundidad(categoria)`
+
+**Caso base:**
+
+Si la categoría no tiene subcategorías, devuelve 1 porque representa un nivel.
+
+**Reducción:**
+
+Calcula recursivamente la profundidad de cada subcategoría.
+
+**Combinación:**
+
+Selecciona la profundidad mayor entre todas las subcategorías y le suma 1 para incluir la categoría actual.
+
+**Complejidad:**
+- Tiempo: O(n), porque cada categoría se visita una vez.
+- Pila de llamadas: O(h).
+
+## 2. Resultados del catálogo original
+
+| Indicador | Resultado |
+|---|---:|
+| Total de servicios | 9 |
+| Profundidad | 3 |
+
+El catálogo contiene las categorías Consultas, Cirugías y Vacunas.
+
+La rama más profunda tiene tres niveles:
+
+Patitas → Consultas → Especializada.
+
+También existe una rama de tres niveles:
+
+Patitas → Cirugías → Esterilización.
+
+## 3. Prueba de extensión dinámica
+
+Se agregó una subcategoría llamada Oftalmología dentro de Especializada.
+
+Esta nueva categoría contiene el servicio Consulta oftalmológica, con un precio de $120.000.
+
+No fue necesario modificar ninguna de las funciones recursivas.
+
+| Indicador | Original | Actualizado |
+|---|---:|---:|
+| Servicios | 9 | 10 |
+| Profundidad | 3 | 4 |
+
+Esto demuestra que las funciones se adaptan a la estructura de los datos y no dependen de una profundidad previamente definida.
+
+## 4. Traza de la pila de llamadas: Cirugías
+
+Estructura analizada:
+
+- Cirugías: 0 servicios propios.
+- Esterilización: 2 servicios.
+- Limpieza dental: 1 servicio.
+
+Ejecución:
+
+| Paso | Llamada | Resultado |
+|---:|---|---:|
+| 1 | contarServicios(Cirugías) | Pendiente |
+| 2 | contarServicios(Esterilización) | 2 |
+| 3 | Regreso a Cirugías | Acumulado: 2 |
+| 4 | contarServicios(Limpieza dental) | 1 |
+| 5 | Regreso a Cirugías | Acumulado: 3 |
+| 6 | Retorno final de Cirugías | 3 |
+
+Resultado: 3 servicios.
+
+La pila de llamadas conserva el contexto de la categoría que está esperando el resultado de sus subcategorías. Cuando una llamada termina, su resultado vuelve a la función que la invocó.
+
+## 5. Conclusiones
+
+La recursión permite recorrer estructuras de profundidad variable sin escribir ciclos específicos para cada nivel.
+
+Las tres funciones utilizan la misma estructura de datos, pero resuelven problemas diferentes:
+
+- `contarServicios` combina cantidades mediante sumas.
+- `listarCatalogo` recorre e imprime los elementos respetando su jerarquía.
+- `profundidad` encuentra la rama más larga mediante una comparación de máximos.
+
+La prueba de Oftalmología confirma que el código no necesita cambios cuando se agregan nuevas categorías o niveles.
+
+## 6. Archivos del reto
+
+- `src/catalogo.js`: catálogo y funciones recursivas.
+- `pruebas/catalogo.js`: pruebas del catálogo original y actualizado.
+
+## 7. Ejecución
+
+```bash
+node src/catalogo.js
+```
+
+## Aprendizaje
+
+La recursión permite resolver problemas complejos dividiéndolos en problemas más pequeños de la misma naturaleza. En este caso, cada categoría es un catálogo independiente que puede contener otros catálogos.
