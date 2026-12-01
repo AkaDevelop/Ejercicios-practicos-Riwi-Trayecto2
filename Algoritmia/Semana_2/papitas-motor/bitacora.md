@@ -942,3 +942,208 @@ node src/catalogo.js
 ## Aprendizaje
 
 La recursión permite resolver problemas complejos dividiéndolos en problemas más pequeños de la misma naturaleza. En este caso, cada categoría es un catálogo independiente que puede contener otros catálogos.
+
+# MiniReto 10 — Búsquedas y cálculos recursivos
+
+## Objetivo
+
+Ampliar el catálogo veterinario con funciones recursivas que permitan buscar servicios, obtener sus rutas jerárquicas, calcular paquetes con descuento y filtrar servicios por precio.
+
+## 1. Diseño de las funciones
+
+### `buscarServicio(categoria, nombre)`
+
+**Caso base:**
+Se encuentra el servicio en la categoría actual y se devuelve inmediatamente su objeto. Si se terminan todas las ramas sin encontrarlo, se devuelve `null`.
+
+**Reducción:**
+Buscar el servicio en cada subcategoría mediante una nueva llamada recursiva.
+
+**Combinación:**
+No se necesita combinar varios resultados. Se utiliza retorno temprano para devolver el primer servicio encontrado.
+
+**Complejidad:** O(n + s) en el peor caso, donde n es el número de categorías y s el número de servicios.
+
+### `rutaDeServicio(categoria, nombre)`
+
+**Caso base:**
+Cuando se encuentra el servicio, se devuelve la ruta actual junto con su nombre. Si se recorren todas las ramas y no aparece, se devuelve `null`.
+
+**Reducción:**
+Descender a cada subcategoría, llevando la ruta de las categorías anteriores.
+
+**Combinación:**
+Construir un nuevo arreglo que contiene la ruta actual y el nombre del servicio encontrado.
+
+**Complejidad:** O(n + s) de recorrido en el peor caso, con trabajo adicional proporcional a la construcción de las rutas.
+
+### `sumarPrecios(categoria)`
+
+**Caso base:**
+Una categoría sin subcategorías devuelve la suma de sus servicios propios. Si está vacía, devuelve 0.
+
+**Reducción:**
+Calcular recursivamente el subtotal de cada subcategoría.
+
+**Combinación:**
+Sumar los precios propios de la categoría actual con los subtotales de todas sus subcategorías.
+
+**Complejidad:** O(n + s).
+
+### `precioPaquete(categoria)`
+
+Esta función no necesita recorrer directamente el árbol. Utiliza `sumarPrecios()` para obtener el subtotal completo y después aplica el 10 % de descuento una sola vez.
+
+Fórmula:
+
+Precio final = subtotal × 0,90.
+
+**Complejidad:** O(n + s), heredada de `sumarPrecios()`.
+
+### `serviciosEnRango(categoria, min, max)`
+
+**Caso base:**
+Una categoría vacía no agrega servicios al resultado y no tiene subcategorías que recorrer.
+
+**Reducción:**
+Buscar recursivamente en cada subcategoría.
+
+**Combinación:**
+Agregar los servicios propios que cumplen el rango y combinar los resultados de las subcategorías.
+
+Los límites son inclusivos.
+
+**Complejidad:** O(n + s), sin contar el almacenamiento del resultado.
+
+## 2. Pruebas de búsqueda
+
+| Servicio | Resultado |
+|---|---|
+| Rabia | Encontrado |
+| Gata | Encontrado |
+| Peluquería | No encontrado, devuelve null |
+
+La búsqueda se realiza en profundidad y se detiene cuando encuentra la primera coincidencia.
+
+Si existen servicios con nombres repetidos, se devuelve la primera coincidencia según el orden de recorrido.
+
+## 3. Rutas jerárquicas
+
+Para el servicio Gata:
+
+```text
+Patitas
+└── Cirugías
+    └── Esterilización
+        └── Gata
+```
+
+Resultado:
+
+```javascript
+[
+    "Patitas",
+    "Cirugías",
+    "Esterilización",
+    "Gata"
+]
+```
+
+Para Peluquería se devuelve `null`.
+
+La ruta se construye utilizando arreglos nuevos para evitar modificar el contexto de las llamadas anteriores.
+
+## 4. Cálculo del paquete de Cirugías
+
+Servicios incluidos:
+
+| Servicio | Precio |
+|---|---:|
+| Gata | $280.000 |
+| Perra | $350.000 |
+| Con anestesia | $150.000 |
+| **Subtotal** | **$780.000** |
+
+Descuento:
+
+$780.000 × 10 % = $78.000.
+
+Precio final:
+
+$780.000 - $78.000 = **$702.000**.
+
+## 5. Error común: aplicar el descuento en cada llamada recursiva
+
+Una implementación incorrecta podría aplicar el 10 % al subtotal de cada categoría.
+
+Esto provoca que los descuentos se acumulen.
+
+| Categoría | Subtotal original | Resultado con descuento |
+|---|---:|---:|
+| Esterilización | $630.000 | $567.000 |
+| Limpieza dental | $150.000 | $135.000 |
+| Cirugías | $780.000 | $631.800 incorrectos |
+
+El resultado incorrecto se obtiene así:
+
+($567.000 + $135.000) × 0,90 = $631.800.
+
+La diferencia con el resultado correcto es de $70.200.
+
+El error ocurre porque el descuento se aplica a las subcategorías y después vuelve a aplicarse al resultado de la categoría principal.
+
+**Solución:** separar la suma recursiva del cálculo comercial del descuento.
+
+`sumarPrecios()` recorre el árbol y devuelve el subtotal sin descuentos. `precioPaquete()` aplica el descuento una sola vez.
+
+## 6. Servicios en rango
+
+Rango solicitado: $80.000 a $150.000.
+
+| Servicio | Precio |
+|---|---:|
+| Consulta a domicilio | $90.000 |
+| Dermatología | $110.000 |
+| Cardiología | $130.000 |
+| Con anestesia | $150.000 |
+| Triple felina | $85.000 |
+
+Total: 5 servicios.
+
+Se utiliza un recorrido completo porque pueden existir coincidencias en diferentes ramas.
+
+## 7. Casos borde
+
+Se verificaron los siguientes escenarios:
+
+- Servicio existente en una categoría cercana a la raíz.
+- Servicio existente en una categoría profunda.
+- Servicio inexistente.
+- Categoría sin servicios ni subcategorías.
+- Paquete de una categoría sin servicios.
+- Rango sin coincidencias.
+- Límites del rango inclusivos.
+
+## 8. Archivos
+
+- `src/catalogo.js`: funciones recursivas del catálogo.
+- `pruebas/busquedas-catalogo.js`: pruebas de búsqueda, rutas, paquetes y rangos.
+
+## 9. Ejecución
+
+```bash
+node pruebas/busquedas-catalogo.js
+```
+
+## Conclusiones
+
+Este reto amplía el uso de la recursión mediante diferentes estrategias:
+
+- Retorno temprano para búsquedas.
+- Construcción de arreglos para conservar rutas.
+- Acumulación de resultados para cálculos.
+- Combinación de arreglos para filtrar información de múltiples ramas.
+
+La separación entre `sumarPrecios()` y `precioPaquete()` demuestra la importancia de dividir responsabilidades: una función resuelve el recorrido de los datos y otra aplica la regla de negocio.
+
+El catálogo puede seguir creciendo en profundidad sin necesidad de modificar las funciones recursivas.
