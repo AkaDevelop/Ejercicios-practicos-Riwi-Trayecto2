@@ -533,7 +533,7 @@ Lola sale de la cola y Toby pasa a ser el nuevo frente. No es necesario desplaza
 
 ### 3. Implementación
 
-Se creó la clase `Cola` en `src/Cola.js`, reutilizando la clase `Nodo`.
+Se creó la clase `Cola` en `src/estructuras/Cola.js`, reutilizando la clase `Nodo`.
 
 Métodos implementados:
 
@@ -695,3 +695,97 @@ No se documenta una discrepancia hasta comprobar la ejecución real del programa
 La separación en dos colas permite implementar prioridades sin perder el comportamiento FIFO dentro de cada categoría.
 
 La simulación por eventos permite modelar la llegada de pacientes y la disponibilidad del consultorio. También evita atender a una mascota antes de su llegada y garantiza que una urgencia que esté esperando tenga prioridad al liberarse el consultorio.
+
+## MiniReto: Pila y sistema de deshacer/rehacer
+
+### 1. Objetivo
+
+Implementar una estructura de datos tipo pila y utilizar dos instancias para construir un sistema de deshacer y rehacer acciones sobre los historiales clínicos.
+
+Se utilizó el principio LIFO (*Last In, First Out*): la última acción registrada es la primera que se puede deshacer.
+
+### 2. Implementación de Pila
+
+Se implementó `src/estructuras/Pila.js` utilizando nodos enlazados y una referencia llamada `tope`.
+
+Se tomó esta decisión porque permite realizar todas las operaciones solicitadas en tiempo constante:
+
+| Método | Complejidad |
+|---|---|
+| apilar() | O(1) |
+| desapilar() | O(1) |
+| verTope() | O(1) |
+| estaVacia() | O(1) |
+| tamanio() | O(1) |
+
+La inserción y extracción se realizan modificando referencias entre nodos, sin recorrer la estructura.
+
+### 3. Diseño del editor
+
+Se creó `src/Editor.js`, que recibe una instancia de `RegistroClinico` y administra dos pilas:
+
+- `pilaDeshacer`: conserva las acciones realizadas.
+- `pilaRehacer`: conserva las acciones que fueron deshechas.
+
+Las acciones se representan mediante objetos que contienen su tipo, la mascota, la atención y, cuando corresponde, la referencia a la atención anterior.
+
+Se implementaron dos tipos de acciones:
+
+**Agregar:** para deshacerla se elimina la atención correspondiente.
+
+**Eliminar:** para deshacerla se restaura la atención en su posición original. Se conserva el dato anterior para no alterar el orden del historial.
+
+### 4. Regla de nuevas acciones
+
+Cada vez que se ejecuta una acción nueva mediante `agregar()` o `eliminar()`, se vacía la pila de rehacer.
+
+Esto evita que se vuelvan a aplicar acciones que pertenecían a una secuencia anterior del historial.
+
+### 5. Traza de ejecución
+
+Se utilizó un historial de prueba con tres atenciones identificadas como A, B y C.
+
+| Paso | Acción | Historial | Pila deshacer (tope primero) | Pila rehacer (tope primero) |
+|---:|---|---|---|---|
+| 1 | Agregar A | A | Agregar A | Vacía |
+| 2 | Agregar B | A, B | Agregar B, Agregar A | Vacía |
+| 3 | Eliminar A | B | Eliminar A, Agregar B, Agregar A | Vacía |
+| 4 | Deshacer | A, B | Agregar B, Agregar A | Eliminar A |
+| 5 | Deshacer | A | Agregar A | Agregar B, Eliminar A |
+| 6 | Rehacer | A, B | Agregar B, Agregar A | Eliminar A |
+| 7 | Agregar C | A, B, C | Agregar C, Agregar B, Agregar A | Vacía |
+| 8 | Rehacer | A, B, C | Agregar C, Agregar B, Agregar A | Vacía |
+
+### 6. Verificaciones
+
+Se verificó que:
+
+- Deshacer una eliminación restaura la atención en su posición original.
+- Deshacer un agregado retira la atención correspondiente.
+- Rehacer vuelve a aplicar la acción deshecha.
+- Una acción nueva vacía la pila de rehacer.
+- Rehacer con la pila vacía devuelve `false` y no modifica el historial.
+- Deshacer con la pila vacía tampoco produce errores.
+
+### 7. Complejidad
+
+Las operaciones básicas de `Pila` son O(1).
+
+En el editor, la complejidad depende de la operación de la lista enlazada que se necesita para encontrar o retirar una atención:
+
+- Agregar: O(1), suponiendo que `RegistroClinico` utiliza `agregarAlFinal()`.
+- Eliminar: O(n), porque es necesario encontrar la atención y su posición.
+- Deshacer un agregado: O(n), porque se busca la atención que debe retirarse.
+- Deshacer una eliminación: O(1) para restaurar en la cabeza o O(n) si se necesita localizar el nodo anterior.
+- Rehacer un agregado: O(1).
+- Rehacer una eliminación: O(n), porque se localiza la atención.
+
+La gestión de las pilas no requiere recorrerlas. El coste de las operaciones del editor proviene principalmente de las búsquedas y modificaciones en los historiales clínicos.
+
+### 8. Conclusión
+
+La combinación de dos pilas permite implementar un mecanismo de deshacer y rehacer sin duplicar los historiales clínicos completos.
+
+El uso de acciones reversibles permite conservar la información necesaria para restaurar el estado anterior y mantener el orden de las atenciones.
+
+La regla de limpiar la pila de rehacer después de una nueva acción garantiza que el comportamiento sea equivalente al de un editor convencional.
