@@ -90,3 +90,172 @@ Sea `n` la cantidad de nodos:
 | Calcular el costo total | O(n) |
 
 El recorrido utiliza O(1) de espacio auxiliar, porque solamente necesita una referencia temporal y un acumulador.
+
+# Bitácora — Lista enlazada con cabeza y cola
+
+## 1. Objetivo
+
+Implementar una lista simplemente enlazada que administre sus propios nodos mediante referencias a la cabeza y a la cola.
+
+## 2. Estado inicial
+
+```text
+cabeza → null
+cola   → null
+
+tamanio = 0
+```
+
+## 3. Diagramas previos a la implementación
+
+### Caso 1: agregar al final de una lista vacía
+
+```text
+ANTES:
+cabeza → null
+cola   → null
+
+DESPUÉS:
+cabeza ──┐
+         v
+       [A] → null
+         ^
+cola ────┘
+```
+
+Ambas referencias apuntan al primer nodo.
+
+### Caso 2: agregar al final de una lista con un nodo
+
+```text
+ANTES:
+cabeza, cola
+     |
+     v
+    [A] → null
+
+DESPUÉS:
+cabeza       cola
+   |           |
+   v           v
+  [A] ──────> [B] → null
+```
+
+El antiguo último nodo apunta al nuevo y la cola se actualiza.
+
+### Caso 3: agregar al final de una lista con varios nodos
+
+```text
+ANTES:
+cabeza                 cola
+   |                     |
+   v                     v
+  [A] → [B] → [C] → null
+
+DESPUÉS:
+cabeza                         cola
+   |                             |
+   v                             v
+  [A] → [B] → [C] → [D] → null
+```
+
+Se conecta el nuevo nodo desde la antigua cola y se actualiza la cola.
+
+### Caso 4: agregar al inicio de una lista vacía
+
+```text
+ANTES:
+cabeza → null
+cola   → null
+
+DESPUÉS:
+cabeza ──┐
+         v
+       [A] → null
+         ^
+cola ────┘
+```
+
+El nuevo nodo se convierte tanto en cabeza como en cola.
+
+### Caso 5: agregar al inicio de una lista con un nodo
+
+```text
+ANTES:
+cabeza, cola
+     |
+     v
+    [A] → null
+
+DESPUÉS:
+cabeza       cola
+   |           |
+   v           v
+  [B] → [A] → null
+```
+
+El nuevo nodo apunta al anterior primero y la cabeza se actualiza.
+
+### Caso 6: agregar al inicio de una lista con varios nodos
+
+```text
+ANTES:
+cabeza                 cola
+   |                     |
+   v                     v
+  [A] → [B] → [C] → null
+
+DESPUÉS:
+cabeza                         cola
+   |                             |
+   v                             v
+  [D] → [A] → [B] → [C] → null
+```
+
+La cabeza cambia, mientras que la cola conserva su referencia al último nodo.
+
+## 4. Implementación
+
+Se desarrolló la clase `ListaEnlazada` con las propiedades:
+
+- `cabeza`: referencia al primer nodo.
+- `cola`: referencia al último nodo.
+- `tamanio`: cantidad de elementos.
+
+Se implementaron las inserciones al inicio y al final, el recorrido mediante callbacks, la conversión a arreglo y los métodos de consulta.
+
+## 5. Pruebas
+
+Se verificaron seis escenarios:
+
+1. Inserción al final en lista vacía.
+2. Inserción al final con un nodo.
+3. Inserción al final con varios nodos.
+4. Inserción al inicio en lista vacía.
+5. Inserción al inicio con un nodo.
+6. Inserción al inicio con varios nodos.
+
+También se verificó el recorrido mediante callback.
+
+Las pruebas comprueban la cabeza, la cola, el tamaño y el orden de los datos.
+
+## 6. Complejidad algorítmica
+
+| Método | Complejidad temporal | Complejidad espacial auxiliar |
+|---|---|---|
+| agregarAlFinal | O(1) | O(1) |
+| agregarAlInicio | O(1) | O(1) |
+| recorrer | O(n) | O(1) |
+| aArreglo | O(n) | O(n) |
+| estaVacia | O(1) | O(1) |
+| obtenerTamanio | O(1) | O(1) |
+
+Las inserciones son O(1) porque se utilizan referencias directas a la cabeza y a la cola, sin recorrer la estructura.
+
+## 7. Conclusiones
+
+- La cabeza y la cola permiten administrar eficientemente los extremos de la lista.
+- Insertar al inicio y al final no requiere recorrer los nodos.
+- El callback permite reutilizar el recorrido para diferentes operaciones.
+- El tamaño debe actualizarse después de cada inserción.
+- La conversión a arreglo facilita las pruebas, pero la estructura principal continúa siendo una lista enlazada.
