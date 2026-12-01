@@ -2,7 +2,7 @@
 const Recepcion = require("./dominio/Recepcion.js");
 const RegistroClinico = require("./dominio/RegistroClinico.js");
 const Editor = require("./dominio/Editor.js");
-
+const {ejecutarPrueba} = require("../demo.js")
 const resultados = [];
 
 let indiceLlegadas = 0;
@@ -362,3 +362,6 @@ if (siguiente === null) {
     console.log("Validación correcta: no hay turnos pendientes.");
 }
 
+ejecutarPrueba("functions", registrarAtencionTerminada)
+
+module.exports = {registrarAtencionTerminada}
