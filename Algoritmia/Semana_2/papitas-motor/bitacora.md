@@ -497,3 +497,113 @@ Las dos estructuras tienen ventajas dependiendo de las operaciones que necesite 
 **Patitas Motor v0.1**
 
 Primera versión integrada del motor de historiales clínicos.
+
+## MiniReto: Implementación de una cola FIFO
+
+### 1. Objetivo
+
+Implementar una estructura de datos tipo cola utilizando nodos enlazados, respetando el principio FIFO (*First In, First Out*), donde el primer elemento que ingresa es el primero que sale.
+
+La implementación utiliza dos referencias:
+
+- `frente`: identifica el primer elemento pendiente de atención.
+- `final`: identifica el último elemento que ingresó.
+
+### 2. Representación de la estructura
+
+Después de encolar a Lola, Toby y Mía:
+
+```text
+frente                         final
+   |                              |
+   v                              v
+[Lola] ---> [Toby] ---> [Mía] ---> null
+```
+
+Después de desencolar una vez:
+
+```text
+frente             final
+   |                  |
+   v                  v
+[Toby] ---> [Mía] ---> null
+```
+
+Lola sale de la cola y Toby pasa a ser el nuevo frente. No es necesario desplazar los demás elementos porque los nodos están conectados mediante referencias.
+
+### 3. Implementación
+
+Se creó la clase `Cola` en `src/Cola.js`, reutilizando la clase `Nodo`.
+
+Métodos implementados:
+
+- `encolar(dato)`: agrega un nuevo nodo al final.
+- `desencolar()`: retira y devuelve el dato ubicado al frente.
+- `verFrente()`: consulta el primer elemento sin retirarlo.
+- `estaVacia()`: comprueba si la cola está vacía.
+- `tamanio()`: devuelve la cantidad de elementos.
+
+Se agregó un contador interno para consultar el tamaño en tiempo constante.
+
+También se contemplaron dos situaciones especiales:
+
+1. Desencolar una cola vacía devuelve `null`.
+2. Cuando se retira el último elemento, tanto `frente` como `final` se establecen en `null`.
+
+### 4. Pruebas
+
+Se realizaron pruebas con cinco turnos veterinarios:
+
+| Orden | Mascota | Hora de llegada |
+|---:|---|---|
+| 1 | Lola | 08:00 |
+| 2 | Toby | 08:05 |
+| 3 | Mía | 08:10 |
+| 4 | Rocky | 08:15 |
+| 5 | Luna | 08:20 |
+
+Se verificó que los turnos salieran en el mismo orden en que ingresaron.
+
+También se comprobó:
+
+- Encolar cinco elementos.
+- Consultar el frente sin retirarlo.
+- Consultar el tamaño.
+- Desencolar todos los elementos.
+- Desencolar una cola vacía.
+- Comprobar que las referencias `frente` y `final` sean `null` al quedar vacía.
+
+### 5. Comparación de rendimiento
+
+Se realizó una comparación entre la cola enlazada y un arreglo de JavaScript utilizando `push()` y `shift()`.
+
+Se utilizaron 100.000 turnos y `console.time()` para medir por separado las operaciones de encolado y desencolado.
+
+| Operación | Cola enlazada | Arreglo |
+|---|---:|---:|
+| Encolar 100.000 turnos | [12.942ms] | [4.006ms] |
+| Desencolar 100.000 turnos | [2.001ms] | [958.529ms] |
+
+Los tiempos pueden variar según el hardware y las condiciones de ejecución.
+
+### 6. Análisis de complejidad
+
+| Operación | Cola enlazada | Arreglo |
+|---|---|---|
+| Encolar | O(1) | O(1) amortizado |
+| Desencolar | O(1) | O(n) |
+| Consultar frente | O(1) | O(1) |
+| Comprobar si está vacía | O(1) | O(1) |
+| Consultar tamaño | O(1) | O(1) |
+
+La principal diferencia se encuentra en la extracción de elementos.
+
+En un arreglo, `shift()` necesita reorganizar los índices de los elementos restantes después de retirar el primero. Por esta razón, su complejidad es O(n).
+
+En la cola enlazada, desencolar consiste en actualizar la referencia `frente` para que apunte al siguiente nodo. Esta operación no necesita recorrer ni desplazar los demás elementos, por lo que tiene complejidad O(1).
+
+### 7. Conclusión
+
+La implementación de una cola enlazada permite gestionar turnos respetando el orden de llegada y realizar operaciones de encolado y desencolado en tiempo constante.
+
+Este ejercicio demuestra cómo las referencias entre nodos permiten evitar operaciones costosas de reorganización de arreglos, especialmente cuando se manejan grandes cantidades de elementos.
