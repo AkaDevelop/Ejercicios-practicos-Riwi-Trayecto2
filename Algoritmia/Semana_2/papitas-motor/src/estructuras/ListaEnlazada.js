@@ -113,7 +113,7 @@ class ListaEnlazada {
 
         return false;
     }
-    
+
     eliminar(condicion) {
         let anterior = null;
         let actual = this.cabeza;
@@ -151,6 +151,69 @@ class ListaEnlazada {
         }
 
         return null;
+    }
+
+    tamanioRecursivo() {
+        function contar(nodo) {
+            // Caso base
+            if (nodo === null) {
+                return 0;
+            }
+
+            // Caso recursivo
+            return 1 + contar(nodo.siguiente);
+        }
+
+        return contar(this.cabeza);
+    }
+
+    costoTotalRecursivo() {
+        function sumar(nodo) {
+            // Caso base
+            if (nodo === null) {
+                return 0;
+            }
+
+            // Caso recursivo
+            return nodo.dato.costo + sumar(nodo.siguiente);
+        }
+
+        return sumar(this.cabeza);
+    }
+
+    buscarRecursivo(condicion) {
+        function buscar(nodo) {
+            // Caso base: no quedan nodos
+            if (nodo === null) {
+                return null;
+            }
+
+            // ¿El nodo actual cumple la condición?
+            if (condicion(nodo.dato)) {
+                return nodo.dato;
+            }
+
+            // Continuar con el siguiente nodo
+            return buscar(nodo.siguiente);
+        }
+
+        return buscar(this.cabeza);
+    }
+    imprimirAlReves() {
+        function imprimir(nodo) {
+            // Caso base
+            if (nodo === null) {
+                return;
+            }
+
+            // Primero llegar hasta el último nodo
+            imprimir(nodo.siguiente);
+
+            // Después imprimir al regresar
+            console.log(nodo.dato);
+        }
+
+        imprimir(this.cabeza);
     }
 }
 

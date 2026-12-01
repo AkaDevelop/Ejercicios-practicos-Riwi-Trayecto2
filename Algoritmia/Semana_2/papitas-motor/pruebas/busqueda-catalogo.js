@@ -111,3 +111,4 @@ for (const servicio of resultado) {
         `${servicio.nombre}: $${servicio.precio.toLocaleString("es-CO")}`
     );
 }
+
