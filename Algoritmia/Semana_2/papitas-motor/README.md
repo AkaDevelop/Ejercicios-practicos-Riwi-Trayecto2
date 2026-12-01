@@ -1,187 +1,131 @@
 # Patitas Motor
 
-Proyecto introductorio de estructuras de datos desarrollado en JavaScript. Su objetivo es comprender cómo funciona una lista enlazada mediante la creación y conexión manual de nodos.
+Motor de gestión de recepción e historiales clínicos veterinarios desarrollado en JavaScript como proyecto de aprendizaje de estructuras de datos y algoritmia.
 
-## Objetivo
+## Versión 0.2
 
-Representar el historial clínico de Lola, una gata de 4 años, mediante nodos que almacenan objetos con información de cada atención veterinaria.
+La versión 0.2 integra las estructuras desarrolladas durante los MiniRetos anteriores para simular una mañana de atención veterinaria con prioridades y administración de historiales clínicos.
 
-## Estructura del proyecto
+### Funcionalidades
 
-```text
-patitas-motor/
-├── src/
-│   └── Nodo.js
-├── pruebas/
-│   └── nodos.js
-├── bitacora.md
-└── README.md
-```
+- Gestión de historiales clínicos independientes por mascota.
+- Registro de atenciones mediante listas enlazadas.
+- Recepción de pacientes mediante colas FIFO.
+- Prioridad de atención para urgencias.
+- Conservación del orden de llegada dentro de cada categoría.
+- Simulación de eventos con tiempos expresados en minutos.
+- Cálculo de tiempos de espera individuales y promedios por categoría.
+- Deshacer y rehacer acciones mediante dos pilas LIFO.
+- Corrección de registros equivocados.
+- Validación de recepción vacía.
 
-## Tecnologías
+## Estructuras de datos
 
-- Node.js
-- JavaScript
-- Git y GitHub
+| Estructura | Aplicación |
+|---|---|
+| Nodo | Conectar elementos |
+| Lista enlazada | Historial clínico de cada mascota |
+| Cola | Gestionar turnos |
+| Pila | Deshacer y rehacer |
+| Map | Asociar mascotas con sus historiales |
 
-## Conceptos aplicados
-
-- Clases y constructores.
-- Propiedades y referencias entre objetos.
-- CommonJS: `module.exports` y `require`.
-- Nodos enlazados manualmente.
-- Recorrido de estructuras mediante `while`.
-- Acumulación de valores durante un recorrido.
-
-## Ejecución
-
-Desde la raíz del proyecto:
-
-```bash
-node pruebas/nodos.js
-```
-
-## Resultado esperado
-
-El programa imprime las tres atenciones veterinarias en orden cronológico y calcula un costo total de **$275.000**.
-
-## Aprendizaje
-
-Cada nodo contiene un dato y una referencia al siguiente nodo. La variable `cabeza` conserva la referencia al primer elemento de la cadena, desde donde es posible recorrer todo el historial.
-
-La pérdida de una referencia puede dejar nodos inaccesibles desde la cabeza, aunque los objetos todavía existan.
-
-# Patitas Motor
-
-**Versión:** 0.1
-
-Motor introductorio de gestión de historiales clínicos veterinarios desarrollado en JavaScript y Node.js.
-
-El proyecto permite registrar atenciones de diferentes mascotas, almacenar sus historiales mediante listas enlazadas y generar reportes con información clínica y financiera.
-
-## Objetivo
-
-Construir una estructura de datos que permita administrar historiales clínicos independientes para cada mascota, facilitando la inserción, búsqueda, eliminación y recorrido de las atenciones veterinarias.
-
-## Tecnologías
-
-- JavaScript
-- Node.js
-- Git
-- GitHub
-
-## Estructura del proyecto
+## Arquitectura
 
 ```text
-patitas-motor/
+Patitas Motor
 │
+├── Recepcion
+│   ├── Cola de urgencias
+│   └── Cola de generales
+│
+├── Editor
+│   ├── Pila de deshacer
+│   ├── Pila de rehacer
+│   └── RegistroClinico
+│       └── Map de mascotas
+│           └── Lista enlazada
+│               └── Nodo
+│
+└── Simulación
+    ├── Llegadas
+    ├── Atención
+    ├── Registro clínico
+    └── Reportes
+```
+
+## Estructura del proyecto
+
+```text
+patitas-motor/
 ├── src/
 │   ├── estructuras/
 │   │   ├── Nodo.js
 │   │   └── ListaEnlazada.js
-│   │
+│   ├── Cola.js
+│   ├── Pila.js
 │   ├── RegistroClinico.js
-│   └── reporte.js
-│
+│   ├── Recepcion.js
+│   ├── Editor.js
+│   └── simulacion.js
 ├── pruebas/
-│   └── listas.js
-│
+│   ├── listas.js
+│   ├── cola.js
+│   ├── comparacion-cola.js
+│   └── editor.js
 ├── bitacora.md
 └── README.md
 ```
 
-## Estructuras y componentes
-
-### Nodo
-
-Representa una atención clínica mediante dos propiedades:
-
-- `dato`: objeto con la información de la atención.
-- `siguiente`: referencia al siguiente nodo.
-
-### ListaEnlazada
-
-Administra una colección de nodos mediante:
-
-- `cabeza`
-- `cola`
-- `tamanio`
-
-Operaciones implementadas:
-
-- Agregar al inicio.
-- Agregar al final.
-- Buscar mediante una condición.
-- Insertar después de un nodo.
-- Eliminar mediante una condición.
-- Recorrer mediante callbacks.
-- Convertir los datos a un arreglo.
-
-### RegistroClinico
-
-Utiliza un `Map` para relacionar el nombre de cada mascota con su historial clínico.
-
-Permite:
-
-- Registrar nuevas atenciones.
-- Crear historiales automáticamente.
-- Consultar historiales.
-- Identificar la última vacunación registrada.
-
-### Reportes
-
-El reporte presenta:
-
-- Historial clínico por mascota.
-- Número de atenciones.
-- Costo total.
-- Última vacunación registrada.
-
 ## Ejecución
 
-Requisitos: Node.js instalado.
+Se requiere Node.js.
 
 Desde la raíz del proyecto:
 
 ```bash
-node src/reporte.js
+node src/simulacion.js
 ```
 
-Para ejecutar las pruebas de la lista enlazada:
+Pruebas individuales:
 
 ```bash
 node pruebas/listas.js
+node pruebas/cola.js
+node pruebas/editor.js
 ```
 
-## Datos iniciales
+Comparación de rendimiento de la cola:
 
-El sistema incluye historiales digitalizados de:
+```bash
+node pruebas/comparacion-cola.js
+```
 
-- Lola (gata).
-- Toby (perro).
-- Mía (gata).
+## Simulación v0.2
 
-Se registran ocho atenciones clínicas en total.
+La simulación representa una mañana con siete mascotas:
 
-## Resultados esperados
+- Toby, Max, Simón y Nala: consultas generales.
+- Luna, Kira y Rocky: urgencias.
 
-| Mascota | Atenciones | Costo |
-|---|---:|---:|
-| Lola | 3 | $275.000 |
-| Toby | 3 | $265.000 |
-| Mía | 2 | $280.000 |
+Cada atención dura 20 minutos y existe un único consultorio.
 
-## Aprendizajes
+El sistema registra las llegadas, respeta las prioridades, calcula los tiempos de espera y registra las atenciones terminadas en los historiales clínicos.
 
-- Clases y composición.
-- Referencias entre objetos.
-- Listas simplemente enlazadas.
-- Inserción, búsqueda y eliminación.
-- Callbacks.
-- Map.
-- Recorridos de estructuras de datos.
-- Análisis de complejidad algorítmica.
+También simula un error de recepción: una atención se registra en una mascota equivocada, se corrige mediante `deshacer()` y se registra correctamente.
 
-## Versión
+## Objetivo académico
 
-**v0.1 — Primera integración del motor clínico.**
+El proyecto permite estudiar y aplicar:
+
+- Listas enlazadas.
+- Colas FIFO.
+- Pilas LIFO.
+- Mapas.
+- Simulación por eventos.
+- Complejidad algorítmica.
+- Acciones reversibles.
+- Modularización y reutilización de código.
+
+## Estado
+
+Versión 0.2: integración de estructuras y simulación completa de recepción veterinaria.

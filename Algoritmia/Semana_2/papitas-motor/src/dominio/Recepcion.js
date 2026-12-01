@@ -35,6 +35,21 @@ class Recepcion {
             !this.generales.estaVacia()
         );
     }
+
+
+    llamarSiguiente() {
+        if (!this.hayTurnosEsperando()) {
+            console.log("No hay mascotas esperando en recepción.");
+            return null;
+        }
+
+        if (!this.urgencias.estaVacia()) {
+            return this.urgencias.desencolar();
+        }
+
+        return this.generales.desencolar();
+    }
+
 }
 
 module.exports = Recepcion;
